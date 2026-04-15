@@ -1,0 +1,1660 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>酒馆书斋</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Noto+Sans+SC:wght@400;600;700&family=Ma+Shan+Zheng&family=LXGW+WenKai:wght@400;700&family=Zhi+Mang+Xing&family=Liu+Jian+Mao+Cao&family=ZCOOL+XiaoWei&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Space+Mono:wght@400;700&family=Caveat:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Satisfy&family=Sacramento&family=Quicksand:wght@400;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Merriweather:wght@400;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#1c1915;--bg-card:#252220;--bg-hover:#2e2a27;--text:#d4c8b8;--text-dim:#8a7e6b;--text-bright:#f0e6d6;--accent:#c8956c;--accent-glow:rgba(200,149,108,0.15);--user-color:#7faa86;--char-color:#c49e88;--system-color:#7a8899;--border:#3a3430;--shadow:rgba(0,0,0,0.4);--page-max:720px;--danger:#c76a6a;--success:#6aaa7a}
+body{background:var(--bg);color:var(--text);font-family:'LXGW WenKai','Noto Serif SC',serif;line-height:1.9;min-height:100vh;overflow-x:hidden;transition:background 0.4s,color 0.3s}
+
+/* ═══ THEMES ═══ */
+body.theme-tavern{--bg:#1c1915;--bg-card:#252220;--bg-hover:#2e2a27;--text:#d4c8b8;--text-dim:#8a7e6b;--text-bright:#f0e6d6;--accent:#c8956c;--accent-glow:rgba(200,149,108,0.15);--user-color:#7faa86;--char-color:#c49e88;--border:#3a3430;--shadow:rgba(0,0,0,0.4)}
+body.theme-tavern .reader-header{background:linear-gradient(180deg,#252220,#1f1c19)}
+
+body.theme-tavern-day{--bg:#f5f0e8;--bg-card:#fff;--bg-hover:#ede7dc;--text:#3a342a;--text-dim:#8a8070;--text-bright:#1c1915;--accent:#c8956c;--accent-glow:rgba(200,149,108,0.12);--user-color:#5a8a62;--char-color:#a07a5a;--border:#d8cfc0;--shadow:rgba(80,60,30,0.06)}
+body.theme-tavern-day .reader-header{background:#fff;border-bottom:1px solid var(--border)}
+body.theme-tavern-day .stats-bar{background:rgba(255,255,255,0.8)}
+body.theme-tavern-day .drop-zone{background:#fff;border-color:var(--border)}
+body.theme-tavern-day .drop-zone:hover{border-color:var(--accent);box-shadow:0 8px 30px var(--accent-glow)}
+
+/* ═══ Light theme (customizable color) ═══ */
+body.theme-light{--bg-card:#fff;--bg-hover:#f8f8f8;--text:#333;--text-dim:#999;--text-bright:#111;--accent:var(--light-clr);--accent-glow:rgba(0,0,0,0.04);--user-color:var(--light-clr);--char-color:#666;--border:#e0e0e0;--shadow:rgba(0,0,0,0.04)}
+body.theme-light{background-image:radial-gradient(circle at 10% 20%,rgba(0,0,0,0.02) 0%,transparent 30%),radial-gradient(circle at 90% 80%,rgba(0,0,0,0.02) 0%,transparent 30%)}
+body.theme-light .reader-header{background:rgba(255,255,255,0.95);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+body.theme-light .novel-mode .mb{border-radius:10px;padding:0.9rem 1.2rem;margin-bottom:1rem}
+body.theme-light .novel-mode .mb:hover{background:#fff;box-shadow:0 2px 12px var(--accent-glow)}
+body.theme-light .chat-mode .ub .bub{background:var(--light-clr);color:#fff;border:none}
+body.theme-light .chat-mode .cb .bub{background:#fff;border:1px solid var(--border)}
+body.theme-light .drop-zone{background:#fff;border:1.5px dashed var(--border)}
+body.theme-light .drop-zone:hover{border-color:var(--accent);box-shadow:0 8px 30px rgba(0,0,0,0.06)}
+body.theme-light .tb.active{background:var(--light-clr)!important;border:none;color:#fff!important}
+body.theme-light .stats-bar{background:rgba(255,255,255,0.8)}
+
+/* ═══ Dark theme (customizable color) ═══ */
+body.theme-dark{--bg-card:#151515;--bg-hover:#1a1a1a;--text:#c8c8d0;--text-dim:#666;--text-bright:#eee;--accent:var(--dark-clr);--accent-glow:rgba(0,0,0,0.15);--char-color:var(--dark-clr);--border:#2a2a2a;--shadow:rgba(0,0,0,0.5)}
+body.theme-dark .reader-header{background:rgba(17,17,17,0.95);border-bottom:1px solid var(--dark-clr);box-shadow:0 0 20px rgba(0,0,0,0.2)}
+body.theme-dark .novel-mode .mb:hover{box-shadow:0 0 12px rgba(0,0,0,0.2);background:var(--bg-card)}
+body.theme-dark .progress-bar{background:linear-gradient(90deg,var(--user-color),var(--dark-clr))!important}
+body.theme-dark .tb.active{background:var(--dark-clr)!important;border:none}
+body.theme-dark .chat-mode .ub .bub{background:var(--user-color);color:#111}
+body.theme-dark .chat-mode .cb .bub{background:var(--bg-card);border:1px solid var(--border)}
+
+/* ═══ BW themes ═══ */
+body.theme-bw-dark{--bg:#0a0a0a;--bg-card:#111;--bg-hover:#181818;--text:#b0b0b0;--text-dim:#606060;--text-bright:#e8e8e8;--accent:#999;--accent-glow:rgba(255,255,255,0.04);--user-color:#aaa;--char-color:#888;--border:#222;--shadow:rgba(0,0,0,0.6)}
+body.theme-bw-dark .reader-header{background:rgba(10,10,10,0.95);border-bottom:1px solid #222}
+body.theme-bw-dark .progress-bar{background:linear-gradient(90deg,#888,#ccc)!important}
+body.theme-bw-dark .tb.active{background:#888!important;color:#000!important;border-color:#888!important}
+body.theme-bw-dark .chat-mode .ub .bub{background:#888;color:#000}
+body.theme-bw-dark .chat-mode .cb .bub{background:#181818;border:1px solid #2a2a2a}
+
+body.theme-bw-light{--bg:#fafafa;--bg-card:#fff;--bg-hover:#f0f0f0;--text:#333;--text-dim:#999;--text-bright:#000;--accent:#555;--accent-glow:rgba(0,0,0,0.04);--user-color:#555;--char-color:#777;--border:#ddd;--shadow:rgba(0,0,0,0.04)}
+body.theme-bw-light .reader-header{background:rgba(255,255,255,0.95);border-bottom:1px solid #ddd}
+body.theme-bw-light .stats-bar{background:rgba(255,255,255,0.8)}
+body.theme-bw-light .drop-zone{background:#fff;border-color:#ccc}
+body.theme-bw-light .drop-zone:hover{border-color:#888;box-shadow:0 8px 30px rgba(0,0,0,0.06)}
+body.theme-bw-light .tb.active{background:#555!important;color:#fff!important;border-color:#555!important}
+body.theme-bw-light .chat-mode .ub .bub{background:#555;color:#fff;border:none}
+body.theme-bw-light .chat-mode .cb .bub{background:#fff;border:1px solid #ddd}
+body.theme-bw-light .novel-mode .mb:hover{background:#fff;box-shadow:0 2px 12px rgba(0,0,0,0.04)}
+
+/* ═══ Upload ═══ */
+.upload-screen{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:2rem;animation:fadeIn 0.8s ease;position:relative}
+.upload-screen::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 50% 30%,var(--accent-glow),transparent 60%);pointer-events:none}
+.tavern-icon{font-size:3rem;margin-bottom:1rem;filter:drop-shadow(0 0 20px var(--accent-glow))}
+.upload-title{font-family:'Ma Shan Zheng','Noto Serif SC',serif;font-size:2.8rem;color:var(--text-bright);letter-spacing:0.15em;text-shadow:0 0 30px var(--accent-glow)}
+.upload-sub{color:var(--text-dim);font-size:0.88rem;margin-bottom:3rem;letter-spacing:0.2em}
+.drop-zone{width:100%;max-width:500px;border:1.5px dashed var(--border);border-radius:12px;padding:3.5rem 2rem;text-align:center;cursor:pointer;transition:all 0.4s;background:var(--bg-card);position:relative;z-index:1}
+.drop-zone:hover,.drop-zone.dragover{border-color:var(--accent);background:var(--bg-hover);transform:translateY(-3px);box-shadow:0 12px 40px var(--shadow),0 0 30px var(--accent-glow)}
+.dzi{font-size:2.2rem;margin-bottom:1rem;opacity:0.7}
+.drop-zone p{color:var(--text-dim);font-size:0.88rem}
+.browse{color:var(--accent);text-decoration:underline;cursor:pointer;font-weight:700;text-underline-offset:3px}
+.drop-zone input[type="file"]{display:none}
+.format-note{margin-top:2rem;color:var(--text-dim);font-size:0.72rem;max-width:420px;text-align:center;line-height:1.8;z-index:1;position:relative}
+.ft{display:inline-block;background:var(--bg-card);border:1px solid var(--border);border-radius:4px;padding:0.08rem 0.5rem;font-size:0.68rem;margin:0.15rem}
+
+/* ═══ Reader ═══ */
+.reader-screen{display:none;min-height:100vh}
+.reader-header{background:var(--bg-card);border-bottom:1px solid var(--border);padding:1rem 2rem;text-align:center;position:sticky;top:0;z-index:100;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);transition:all 0.3s}
+.header-top{display:flex;align-items:center;justify-content:center;position:relative;transition:all 0.3s;max-height:3rem;overflow:hidden}
+.header-compact .header-top{max-height:0;padding:0;margin:0;opacity:0;pointer-events:none}
+.header-compact .char-names{max-height:0;overflow:hidden;margin:0;opacity:0;pointer-events:none}
+.header-compact .reader-toolbar{margin-top:0}
+.header-compact{padding:0.45rem 1rem}
+.back-btn{position:absolute;left:0;background:none;border:none;font-size:1rem;cursor:pointer;color:var(--text-dim);padding:0.4rem;border-radius:6px;transition:color 0.2s}
+.back-btn:hover{color:var(--accent)}
+.chat-title{font-size:1.1rem;color:var(--text-bright);letter-spacing:0.05em;font-weight:700}
+.char-names{color:var(--text-dim);font-size:0.75rem;margin-top:0.12rem;transition:all 0.3s;max-height:2rem;overflow:hidden}
+.char-names .un{color:var(--user-color)}.char-names .cn2{color:var(--char-color)}
+.reader-toolbar{display:flex;justify-content:center;gap:0.4rem;margin-top:0.6rem;flex-wrap:wrap;transition:margin 0.3s}
+.tb{background:var(--bg);border:1px solid var(--border);border-radius:16px;padding:0.2rem 0.72rem;font-size:0.7rem;color:var(--text-dim);cursor:pointer;transition:all 0.25s;font-family:inherit}
+.tb:hover{border-color:var(--accent);color:var(--accent)}
+.tb.active{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.stats-bar{display:flex;justify-content:center;gap:1.4rem;padding:0.7rem;color:var(--text-dim);font-size:0.68rem;border-bottom:1px solid var(--border);background:var(--bg-card);flex-wrap:wrap;transition:all 0.3s;max-height:3rem;overflow:hidden}
+.stats-bar span{color:var(--accent);font-weight:700}
+
+/* Panels */
+.panel{display:none;max-width:var(--page-max);margin:0 auto;padding:0.8rem 2rem 0.5rem;text-align:left;max-height:0;overflow:hidden;transition:max-height 0.35s ease,padding 0.35s ease,opacity 0.25s ease;opacity:0}
+.panel.visible{display:block;max-height:60vh;overflow-y:auto;padding:0.8rem 2rem 0.5rem;opacity:1}
+.ptitle{font-size:0.72rem;color:var(--text-dim);margin-bottom:0.5rem;letter-spacing:0.06em}
+
+/* Theme grid */
+.thgrid{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.7rem}
+.thc{width:68px;height:46px;border-radius:8px;cursor:pointer;border:2px solid var(--border);transition:all 0.3s;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:0.15rem 0.3rem}
+.thc:hover{transform:translateY(-2px);box-shadow:0 4px 12px var(--shadow)}
+.thc.active{border-color:var(--accent);box-shadow:0 0 10px var(--accent-glow)}
+.thc span{font-size:0.5rem;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,0.8);line-height:1.2}
+.tc1{background:linear-gradient(135deg,#1c1915,#3a3430)}
+.tc1d{background:linear-gradient(135deg,#f5f0e8,#d8cfc0)}.tc1d span{color:#3a342a;text-shadow:none}.tc1d::after{content:'☀';position:absolute;top:3px;right:5px;font-size:0.5rem}
+.clr-opt{width:46px;height:32px;border-radius:6px;cursor:pointer;border:2px solid var(--border);transition:all 0.3s;position:relative;display:flex;align-items:center;justify-content:center}
+.clr-opt:hover{transform:translateY(-2px);box-shadow:0 4px 12px var(--shadow)}
+.clr-opt.active{border-color:var(--accent);box-shadow:0 0 10px var(--accent-glow)}
+.clr-opt span{font-size:0.45rem;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,0.6)}
+.clr-opt.lt span{color:#333;text-shadow:none}
+.sub-clr{display:flex;flex-wrap:wrap;gap:0.35rem;margin-top:0.4rem;margin-bottom:0.6rem;padding-left:0.3rem}
+.sub-label{font-size:0.62rem;color:var(--text-dim);margin-top:0.5rem;margin-bottom:0.2rem}
+
+.fsec{margin-top:0.5rem}.fst{font-size:0.68rem;color:var(--text-dim);margin-bottom:0.35rem}
+.fgrid{display:flex;flex-wrap:wrap;gap:0.35rem}
+.fc{padding:0.18rem 0.65rem;border:1px solid var(--border);border-radius:12px;font-size:0.68rem;color:var(--text-dim);cursor:pointer;transition:all 0.2s}
+.fc:hover{border-color:var(--accent);color:var(--text)}
+.fc.active{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+
+/* Tags */
+.tph{display:flex;align-items:center;justify-content:space-between;margin-bottom:0.4rem}
+.tmtg{display:flex;gap:0.3rem;margin-bottom:0.4rem}
+.tmb{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:0.12rem 0.55rem;font-size:0.64rem;color:var(--text-dim);cursor:pointer;transition:all 0.2s;font-family:inherit}
+.tmb:hover{border-color:var(--accent);color:var(--accent)}
+.tmb.ah{background:var(--danger);color:#fff;border-color:var(--danger)}
+.tmb.as{background:var(--success);color:#fff;border-color:var(--success)}
+.tgc{display:flex;flex-wrap:wrap;gap:0.3rem;margin-bottom:0.4rem}
+.tgchip{display:inline-flex;align-items:center;gap:0.2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:0.15rem 0.6rem;font-size:0.66rem;color:var(--text-dim);cursor:pointer;transition:all 0.2s;user-select:none}
+.tgchip:hover{border-color:var(--accent);color:var(--text)}
+.tgchip.ht{background:rgba(199,106,106,0.15);border-color:var(--danger);color:var(--danger);text-decoration:line-through}
+.tgchip.st{background:rgba(106,170,122,0.15);border-color:var(--success);color:var(--success)}
+.tgchip .tcc{font-size:0.55rem;opacity:0.5;background:var(--bg);border-radius:6px;padding:0 0.25rem}
+.tab{background:none;border:none;font-size:0.64rem;color:var(--text-dim);cursor:pointer;font-family:inherit}.tab:hover{color:var(--accent)}
+.ti{font-size:0.62rem;color:var(--text-dim);text-align:center;padding:0.2rem 0;opacity:0.7}
+.chr-list{display:flex;flex-direction:column;gap:0.3rem;margin-bottom:0.4rem}
+.chr-item{display:flex;align-items:center;gap:0.35rem;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:0.25rem 0.55rem;font-size:0.64rem;color:var(--text-dim);flex-wrap:wrap}
+.chr-item .chr-pat{color:var(--accent);font-weight:600;word-break:break-all}
+.chr-item .chr-range{color:var(--text-dim);opacity:0.7;font-size:0.6rem}
+.chr-item .chr-del{background:none;border:none;color:var(--danger);cursor:pointer;font-size:0.72rem;padding:0 0.2rem;font-family:inherit;margin-left:auto;opacity:0.6;transition:opacity 0.2s}
+.chr-item .chr-del:hover{opacity:1}
+.chr-row{display:flex;gap:0.3rem;align-items:center;flex-wrap:wrap;margin-bottom:0.3rem}
+.chr-inp{flex:1;min-width:60px;padding:0.22rem 0.55rem;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);font-size:0.68rem;color:var(--text);outline:none;font-family:inherit}.chr-inp:focus{border-color:var(--accent)}.chr-inp::placeholder{color:var(--text-dim)}
+.chr-sep{color:var(--text-dim);font-size:0.62rem;white-space:nowrap}
+.chr-range-row{display:flex;gap:0.3rem;align-items:center;margin-bottom:0.3rem}
+.chr-range-inp{width:52px;padding:0.22rem 0.45rem;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);font-size:0.68rem;color:var(--text);outline:none;font-family:inherit;text-align:center;-moz-appearance:textfield}.chr-range-inp:focus{border-color:var(--accent)}.chr-range-inp::placeholder{color:var(--text-dim)}.chr-range-inp::-webkit-inner-spin-button,.chr-range-inp::-webkit-outer-spin-button{-webkit-appearance:none}
+.ctr{display:flex;gap:0.35rem;margin-top:0.3rem}
+.ctin{flex:1;padding:0.28rem 0.65rem;border:1px solid var(--border);border-radius:12px;background:var(--bg-card);font-size:0.7rem;color:var(--text);outline:none;font-family:inherit}.ctin:focus{border-color:var(--accent)}.ctin::placeholder{color:var(--text-dim)}
+.ctb{background:var(--accent);border:none;border-radius:12px;padding:0.28rem 0.65rem;font-size:0.68rem;color:#fff;cursor:pointer;font-family:inherit}
+
+/* Search */
+.si{width:100%;padding:0.5rem 1rem;border:1px solid var(--border);border-radius:18px;background:var(--bg-card);font-size:0.8rem;color:var(--text);outline:none;transition:all 0.3s;font-family:inherit}
+.si:focus{border-color:var(--accent);box-shadow:0 0 12px var(--accent-glow)}
+.si::placeholder{color:var(--text-dim)}
+.scnt{text-align:center;font-size:0.65rem;color:var(--text-dim);padding:0.25rem 0}
+.nm-mask{background:var(--bg-hover);border-radius:3px;padding:0 2px;color:var(--text-dim);font-size:0.9em}
+.nm-user{display:inline-block;background:var(--user-color);color:var(--bg);padding:0.05em 0.45em;border-radius:8px;font-size:0.82em;font-weight:600;letter-spacing:0.03em}
+.nm-lock{display:inline-block;background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:0.02em 0.4em;font-size:0.82em;color:var(--text-dim);letter-spacing:0.1em}
+.nm-plain{color:var(--text-dim);font-size:0.92em}
+.nm-blur{display:inline-block;filter:blur(3px);-webkit-filter:blur(3px);user-select:none;-webkit-user-select:none;transition:filter 0.3s;cursor:default}
+.kw-censor{display:inline;background:var(--text-dim);border-radius:2px;padding:0.1em 0;color:transparent!important;-webkit-text-fill-color:transparent!important;user-select:none;-webkit-user-select:none;cursor:default}
+.kw-blur{display:inline-block;filter:blur(4px);-webkit-filter:blur(4px);user-select:none;-webkit-user-select:none;cursor:default}
+mark{background:rgba(200,149,108,0.35);color:var(--text-bright);padding:0 2px;border-radius:2px}
+.msg-wc{font-size:0.58rem;color:var(--text-dim);opacity:0.5;margin-top:0.15rem;letter-spacing:0.02em}
+.mb.folded .mt,.mb.folded .bub{max-height:8em;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent);mask-image:linear-gradient(to bottom,#000 60%,transparent)}
+.fold-btn{background:none;border:1px solid var(--border);border-radius:10px;padding:0.12rem 0.6rem;font-size:0.62rem;color:var(--accent);cursor:pointer;font-family:inherit;transition:all 0.2s;margin-top:0.25rem}
+.fold-btn:hover{border-color:var(--accent);background:var(--accent-glow)}
+.menu-item{display:flex;align-items:center;justify-content:space-between;padding:0.45rem 0;border-bottom:1px solid var(--border)}
+.menu-item:last-child{border-bottom:none}
+.menu-label{font-size:0.72rem;color:var(--text);display:flex;align-items:center;gap:0.4rem}
+.menu-desc{font-size:0.6rem;color:var(--text-dim);margin-top:0.1rem}
+.menu-switch{position:relative;width:34px;height:18px;background:var(--border);border-radius:9px;cursor:pointer;transition:background 0.25s;flex-shrink:0}
+.menu-switch.on{background:var(--accent)}
+.menu-switch::after{content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;background:#fff;border-radius:50%;transition:transform 0.25s}
+.menu-switch.on::after{transform:translateX(16px)}
+.fmt-grid{display:flex;gap:0.35rem;flex-wrap:wrap}
+.fmt-opt{padding:0.18rem 0.65rem;border:1px solid var(--border);border-radius:12px;font-size:0.68rem;color:var(--text-dim);cursor:pointer;transition:all 0.2s}
+.fmt-opt:hover{border-color:var(--accent);color:var(--text)}
+.fmt-opt.active{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+.sr-nav{display:flex;align-items:center;gap:0.35rem;margin-top:0.4rem;justify-content:center}
+.sr-nav-btn{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:0.18rem 0.6rem;font-size:0.65rem;color:var(--text-dim);cursor:pointer;font-family:inherit;transition:all 0.2s}
+.sr-nav-btn:hover{border-color:var(--accent);color:var(--accent)}
+.sr-nav-btn:disabled{opacity:0.3;cursor:default}
+.sr-nav-info{font-size:0.62rem;color:var(--text-dim);min-width:4em;text-align:center}
+.last-import{color:var(--text-dim);font-size:0.7rem;margin-top:1.2rem;z-index:1;position:relative;opacity:0.7;letter-spacing:0.02em;display:none}
+.last-read{color:var(--accent);font-size:0.72rem;margin-top:0.6rem;z-index:1;position:relative;opacity:0.85;letter-spacing:0.02em;display:none;cursor:pointer;transition:opacity 0.2s}
+.last-read:hover{opacity:1}
+.last-read .lr-icon{margin-right:0.3rem}
+.preset-pick-list{display:flex;flex-wrap:wrap;gap:0.25rem;margin-top:0.35rem;max-height:8em;overflow-y:auto;padding:0.2rem 0}
+.preset-pick-item{display:inline-flex;align-items:center;gap:0.15rem;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:0.1rem 0.5rem;font-size:0.62rem;color:var(--text-dim);cursor:pointer;transition:all 0.2s;user-select:none}
+.preset-pick-item:hover{border-color:var(--accent);color:var(--accent)}
+.preset-pick-item.picked{background:var(--danger);border-color:var(--danger);color:#fff;opacity:0.85}
+.sr-nav{display:flex;align-items:center;gap:0.35rem;margin-top:0.4rem;justify-content:center}
+.sr-nav-btn{background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:0.2rem 0.7rem;font-size:0.68rem;color:var(--text-dim);cursor:pointer;font-family:inherit;transition:all 0.2s}
+.sr-nav-btn:hover{border-color:var(--accent);color:var(--accent)}
+.sr-nav-info{font-size:0.62rem;color:var(--text-dim);min-width:4em;text-align:center}
+
+/* Tag-hide (hide tag markers only) */
+.tghide-sec{border-top:1px solid var(--border);margin-top:0.5rem;padding-top:0.5rem}
+.tghide-chips{display:flex;flex-wrap:wrap;gap:0.3rem;margin-bottom:0.4rem}
+.tghide-chip{display:inline-flex;align-items:center;gap:0.2rem;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:0.15rem 0.6rem;font-size:0.66rem;color:var(--text-dim);cursor:pointer;transition:all 0.2s;user-select:none}
+.tghide-chip:hover{border-color:var(--accent);color:var(--text)}
+.tghide-chip.active{background:rgba(200,149,108,0.15);border-color:var(--accent);color:var(--accent)}
+.tghide-chip .tcc{font-size:0.55rem;opacity:0.5;background:var(--bg);border-radius:6px;padding:0 0.25rem}
+.help-sec{border-bottom:1px solid var(--border);padding:0.35rem 0}
+.help-sec:last-child{border-bottom:none}
+.help-hd{font-size:0.72rem;color:var(--accent);cursor:pointer;display:flex;align-items:center;justify-content:space-between;user-select:none;padding:0.15rem 0}
+.help-hd::after{content:'▸';font-size:0.6rem;color:var(--text-dim);transition:transform 0.2s}
+.help-sec.open .help-hd::after{transform:rotate(90deg)}
+.help-bd{display:none;font-size:0.62rem;color:var(--text-dim);line-height:1.7;padding:0.3rem 0 0.2rem}
+.help-sec.open .help-bd{display:block}
+
+/* Content */
+.rc{max-width:var(--page-max);margin:0 auto;padding:2rem 2rem 6rem}
+.novel-mode .mb{margin-bottom:1.6rem;padding:0.7rem 1rem;border-radius:8px;transition:all 0.3s;animation:su 0.3s ease}
+.novel-mode .mb:hover{background:var(--bg-card)}
+.novel-mode .stag{font-weight:600;font-size:0.78rem;letter-spacing:0.1em;margin-bottom:0.3rem;display:flex;align-items:center;gap:0.6rem}
+.novel-mode .stag .n.user{color:var(--user-color)}.novel-mode .stag .n.assistant{color:var(--char-color)}.novel-mode .stag .n.system{color:var(--system-color)}
+.novel-mode .stag .ts2{font-size:0.6rem;color:var(--text-dim);font-weight:400;opacity:0.5}
+.novel-mode .mt{font-size:1rem;padding-left:0.3rem}
+.novel-mode .mt p{margin-bottom:0.45rem}.novel-mode .mt p:last-child{margin-bottom:0}
+.novel-mode .mt em.ac{color:var(--accent);font-style:italic}
+em.ac{color:var(--accent);font-style:italic}
+.novel-mode .dv{text-align:center;color:var(--border);letter-spacing:1.5em;margin:1.8rem 0;user-select:none}
+
+.chat-mode .mb{display:flex;flex-direction:column;margin-bottom:0.9rem;animation:su 0.25s ease}
+.chat-mode .mb.ub{align-items:flex-end}.chat-mode .mb.cb{align-items:flex-start}.chat-mode .mb.syb{align-items:center}
+.chat-mode .sl{font-size:0.64rem;color:var(--text-dim);margin-bottom:0.15rem;padding:0 0.7rem}
+.chat-mode .bub{max-width:82%;padding:0.65rem 0.95rem;border-radius:14px;font-size:0.9rem;line-height:1.75;word-break:break-word}
+.chat-mode .bub p{margin-bottom:0.3rem}.chat-mode .bub p:last-child{margin-bottom:0}
+.chat-mode .ub .bub{background:var(--user-color);color:var(--bg);border-bottom-right-radius:4px}
+.chat-mode .cb .bub{background:var(--bg-card);color:var(--text);border:1px solid var(--border);border-bottom-left-radius:4px}
+.chat-mode .syb .bub{background:transparent;border:1px dashed var(--border);color:var(--system-color);font-size:0.78rem;font-style:italic}
+
+.script-mode .mb{margin-bottom:1.4rem;animation:su 0.3s ease}
+.script-mode .stag{font-weight:700;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.2em;margin-bottom:0.2rem;text-align:center}
+.script-mode .stag.user{color:var(--user-color)}.script-mode .stag.assistant{color:var(--char-color)}.script-mode .stag.system{color:var(--system-color)}
+.script-mode .mt{font-size:0.9rem;padding:0 2rem}.script-mode .mt p{margin-bottom:0.45rem}
+.script-mode .sbk{text-align:center;padding:1.3rem 0;color:var(--border);font-size:0.7rem;letter-spacing:0.5em}
+
+.flr{font-size:0.58rem;color:var(--text-dim);opacity:0.5;font-weight:400;margin-right:0.2rem;letter-spacing:0}
+.swi{font-size:0.65rem;color:var(--text-dim);margin-top:0.3rem;display:flex;align-items:center;gap:0.4rem;user-select:none}
+.swi .sw-btn{background:none;border:1px solid var(--border);border-radius:6px;padding:0.1rem 0.45rem;font-size:0.65rem;color:var(--text-dim);cursor:pointer;font-family:inherit;transition:all 0.2s}
+.swi .sw-btn:hover{border-color:var(--accent);color:var(--accent)}
+.swi .sw-cnt{font-size:0.6rem;color:var(--text-dim);opacity:0.7;min-width:2.5em;text-align:center}
+.tgs{display:inline-block;background:var(--bg-hover);border:1px dashed var(--border);border-radius:6px;padding:0.1rem 0.5rem;font-size:0.65rem;color:var(--text-dim);opacity:0.45;margin:0.1rem 0;font-style:italic}
+.progress-bar{position:fixed;top:0;left:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--user-color));z-index:200;transition:width 0.15s}
+.sctop{position:fixed;bottom:1.5rem;right:1.5rem;width:36px;height:36px;border-radius:50%;background:var(--accent);color:var(--bg);border:none;cursor:pointer;font-size:1rem;display:none;align-items:center;justify-content:center;box-shadow:0 4px 12px var(--shadow);transition:all 0.3s;z-index:100}
+.sctop:hover{transform:translateY(-3px)}.sctop.visible{display:flex}
+.fs-s .mt,.fs-s .bub{font-size:0.82rem!important}
+.fs-m .mt,.fs-m .bub{font-size:1rem!important}
+.fs-l .mt,.fs-l .bub{font-size:1.15rem!important}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@keyframes su{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:600px){.upload-title{font-size:2rem}.rc{padding:1.2rem 1rem 4rem}.reader-header{padding:0.7rem 1rem}.header-compact{padding:0.3rem 0.6rem}.tb{padding:0.15rem 0.5rem;font-size:0.65rem}.stats-bar{gap:0.7rem}.thc{width:54px;height:36px}.clr-opt{width:38px;height:28px}.script-mode .mt{padding:0 0.5rem}.panel{padding:0.6rem 1rem 0.4rem}.panel.visible{padding:0.6rem 1rem 0.4rem}}
+</style>
+</head>
+<body class="theme-tavern">
+<div class="progress-bar" id="pb"></div>
+
+<div class="upload-screen" id="US">
+  <div class="tavern-icon">🏚️</div>
+  <h1 class="upload-title" id="utitle">酒馆书斋</h1>
+  <p class="upload-sub">SillyTavern 聊天记录阅读器</p>
+  <div class="drop-zone" id="dz">
+    <div class="dzi">📜</div>
+    <p>拖拽聊天记录文件到这里</p>
+    <p style="margin-top:0.5rem">或者 <span class="browse" id="bb">点击选择文件</span></p>
+    <input type="file" id="fi">
+  </div>
+  <div class="format-note">支持<span class="ft">.jsonl</span><span class="ft">.json</span>· SillyTavern · Claude · ChatGPT</div>
+  <div class="last-import" id="lastImport"></div>
+  <div class="last-read" id="lastRead" onclick="jumpLastRead()"></div>
+</div>
+
+<div class="reader-screen" id="RS">
+  <div class="reader-header">
+    <div class="header-top">
+      <button class="back-btn" id="bk">← 返回</button>
+      <h2 class="chat-title" id="ct"></h2>
+    </div>
+    <div class="char-names" id="cnm"></div>
+    <div class="reader-toolbar">
+      <button class="tb" id="bhBtn" onclick="togP('bhP','bhBtn')">美化</button>
+      <button class="tb" id="tgBtn" onclick="togP('tgP','tgBtn')">标签</button>
+      <button class="tb" id="ptBtn" onclick="togP('ptP','ptBtn')">预设</button>
+      <button class="tb" id="mnBtn" onclick="togP('mnP','mnBtn')">菜单</button>
+      <button class="tb" onclick="togP('srP')">搜索</button>
+      <button class="tb" id="exBtn" onclick="togP('exP','exBtn')">其他</button>
+      <button class="tb" id="hlBtn" onclick="togP('hlP','hlBtn')">说明</button>
+    </div>
+    <div class="panel" id="bhP">
+    <div class="ptitle">阅读格式</div>
+    <div class="fmt-grid">
+      <div class="fmt-opt active" data-mode="novel" onclick="setMode('novel',this)">小说</div>
+      <div class="fmt-opt" data-mode="chat" onclick="setMode('chat',this)">对话</div>
+      <div class="fmt-opt" data-mode="script" onclick="setMode('script',this)">剧本</div>
+    </div>
+    <div class="fsec"><div class="fst">字号</div>
+    <div class="fmt-grid">
+      <div class="fmt-opt" data-fs="s" onclick="setFS('s',this)">小</div>
+      <div class="fmt-opt active" data-fs="m" onclick="setFS('m',this)">中</div>
+      <div class="fmt-opt" data-fs="l" onclick="setFS('l',this)">大</div>
+    </div></div>
+    <div style="border-top:1px solid var(--border);margin-top:0.6rem;padding-top:0.6rem">
+    <div class="ptitle">选择主题</div>
+    <div class="thgrid">
+      <div class="thc tc1 active" onclick="setTh('tavern',this)"><span>酒馆·夜</span></div>
+      <div class="thc tc1d" onclick="setTh('tavern-day',this)"><span>酒馆·昼</span></div>
+      <div class="thc" style="background:linear-gradient(135deg,#0a0a0a,#333)" onclick="setTh('bw-dark',this)"><span>黑白·夜</span></div>
+      <div class="thc" style="background:linear-gradient(135deg,#fafafa,#ccc)" onclick="setTh('bw-light',this)"><span style="color:#333;text-shadow:none">黑白·昼</span></div>
+    </div>
+    <div class="sub-label">🌸 浅色 · 选择主色</div>
+    <div class="sub-clr" id="ltClrs"></div>
+    <div class="sub-label">🌙 深色 · 选择主色</div>
+    <div class="sub-clr" id="dkClrs"></div>
+    </div>
+    <div style="border-top:1px solid var(--border);margin-top:0.6rem;padding-top:0.6rem">
+    <div class="fsec"><div class="fst">正文字体</div><div class="fgrid" id="bfg"></div></div>
+    <div class="fsec" style="margin-top:0.5rem"><div class="fst">标题字体</div><div class="fgrid" id="dfg"></div></div>
+    </div>
+  </div>
+
+  <div class="panel" id="mnP">
+    <div class="ptitle">菜单</div>
+    <div class="menu-item">
+      <div><div class="menu-label">📏 折叠长消息</div><div class="menu-desc">超过 2000 字的消息自动折叠</div></div>
+      <div class="menu-switch" id="foldSw" onclick="togFold()"></div>
+    </div>
+    <div class="menu-item">
+      <div><div class="menu-label">🔢 显示字数</div><div class="menu-desc">每条消息下方显示实际字数</div></div>
+      <div class="menu-switch" id="wcSw" onclick="togWC()"></div>
+    </div>
+    <div style="border-top:1px solid var(--border);margin-top:0.5rem;padding-top:0.5rem">
+      <div class="ptitle">隐藏昵称</div>
+      <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.4rem">
+        <label style="font-size:0.72rem;color:var(--text-dim);display:flex;align-items:center;gap:0.35rem;cursor:pointer">
+          <input type="checkbox" id="nmOn" onchange="togNmOn()" style="accent-color:var(--accent)"> 启用隐藏昵称
+        </label>
+      </div>
+      <div id="nmBody" style="opacity:0.4;pointer-events:none">
+      <div class="ti" style="text-align:left;opacity:0.9;margin-bottom:0.4rem">消息正文中出现的昵称将被替换遮挡</div>
+      <div class="sub-label">🎭 遮挡样式</div>
+      <div class="fgrid" id="nmStyles" style="margin-bottom:0.5rem"></div>
+      <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.5rem">
+        <label style="font-size:0.72rem;color:var(--text-dim);display:flex;align-items:center;gap:0.35rem;cursor:pointer">
+          <input type="checkbox" id="nmAuto" onchange="togNmAuto()" style="accent-color:var(--accent)"> 同时隐藏 User 名称
+        </label>
+        <span id="nmAutoInfo" style="font-size:0.62rem;color:var(--text-dim);opacity:0.6"></span>
+      </div>
+      <div class="ti" style="text-align:left;opacity:0.9;margin-bottom:0.3rem">自定义需要隐藏的昵称（如小名、昵称、x酱等）</div>
+      <div class="tgc" id="nmTags"></div>
+      <div class="ctr"><input class="ctin" id="nmInp" type="text" placeholder="输入昵称，回车添加"><button class="ctb" onclick="addNm()">添加</button></div>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--border);margin-top:0.5rem;padding-top:0.5rem">
+      <div class="ptitle">注释处理 <code style="font-size:0.6rem;color:var(--text-dim);opacity:0.6">&lt;!-- --&gt;</code></div>
+      <div class="ti" style="text-align:left;opacity:0.9;margin-bottom:0.4rem">控制消息中 &lt;!-- 注释 --&gt; 的显示方式</div>
+      <div class="tmtg">
+        <button class="tmb" id="cmShow" onclick="setCmMode('show')">显示</button>
+        <button class="tmb ah" id="cmFold" onclick="setCmMode('fold')">占位隐藏</button>
+        <button class="tmb" id="cmHide" onclick="setCmMode('hide')">完全隐藏</button>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--border);margin-top:0.5rem;padding-top:0.5rem">
+      <div class="ptitle">关键词打码</div>
+      <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.4rem">
+        <label style="font-size:0.72rem;color:var(--text-dim);display:flex;align-items:center;gap:0.35rem;cursor:pointer">
+          <input type="checkbox" id="kwOn" onchange="togKwOn()" style="accent-color:var(--accent)"> 启用关键词打码
+        </label>
+      </div>
+      <div id="kwBody" style="opacity:0.4;pointer-events:none">
+      <div class="ti" style="text-align:left;opacity:0.9;margin-bottom:0.4rem">截图分享时，一键遮挡敏感词。添加关键词后开启即可</div>
+      <div class="sub-label">🎨 打码样式</div>
+      <div class="fgrid" id="kwStyles" style="margin-bottom:0.5rem"></div>
+      <div class="tgc" id="kwTags"></div>
+      <div class="ctr"><input class="ctin" id="kwInp" type="text" placeholder="输入关键词，回车添加"><button class="ctb" onclick="addKw()">添加</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="tgP">
+    <div class="tph"><span class="ptitle" style="margin:0">标签过滤</span><button class="tab" onclick="clrTF()">清除</button></div>
+    <div class="ti" style="text-align:left;opacity:0.9;margin-bottom:0.3rem">仅过滤角色消息，不影响用户消息</div>
+    <div class="tmtg">
+      <button class="tmb ah" id="mhb" onclick="setTM('hide')">隐藏模式</button>
+      <button class="tmb" id="msb" onclick="setTM('show')">只看模式</button>
+    </div>
+    <div class="ti" id="tmi">点击标签 → 隐藏角色消息中该标签内容</div>
+    <div class="tgc" id="tgc"></div>
+    <div class="ctr"><input class="ctin" id="cti" type="text" placeholder="手动添加标签名"><button class="ctb" onclick="addCT()">添加</button></div>
+    <div class="ti" id="tfs"></div>
+    <div style="border-top:1px solid var(--border);margin-top:0.5rem;padding-top:0.5rem">
+      <div class="tph"><span class="ptitle" style="margin:0">✂️ 自定义区间隐藏</span><button class="tab" onclick="clrChRules()">清除</button></div>
+      <div class="ti" style="text-align:left;opacity:0.9;margin-bottom:0.4rem">输入起始和结束标记，隐藏两者之间的内容（含标记本身）。支持纯文本和正则表达式</div>
+      <div class="chr-row">
+        <input class="chr-inp" id="chrStart" type="text" placeholder="起始标记，如 &lt;天气&gt;">
+        <span class="chr-sep">→</span>
+        <input class="chr-inp" id="chrEnd" type="text" placeholder="结束标记，如 &lt;/内心&gt;">
+      </div>
+      <div class="chr-range-row">
+        <span class="chr-sep">楼层范围</span>
+        <input class="chr-range-inp" id="chrFloorFrom" type="number" min="1" placeholder="起">
+        <span class="chr-sep">~</span>
+        <input class="chr-range-inp" id="chrFloorTo" type="number" min="1" placeholder="止">
+        <span class="chr-sep" style="opacity:0.5">留空=全部</span>
+        <div style="display:flex;align-items:center;gap:0.3rem;margin-left:auto">
+          <label style="font-size:0.62rem;color:var(--text-dim);display:flex;align-items:center;gap:0.2rem;cursor:pointer;white-space:nowrap">
+            <input type="checkbox" id="chrRegex" style="accent-color:var(--accent)"> 正则
+          </label>
+        </div>
+      </div>
+      <button class="ctb" style="width:100%;padding:0.3rem;margin-bottom:0.3rem" onclick="addChRule()">添加规则</button>
+      <div class="chr-list" id="chrList"></div>
+      <div class="ti" id="chrStatus"></div>
+    </div>
+    <div class="tghide-sec">
+      <div class="tph"><span class="ptitle" style="margin:0">🏷️ 隐藏标签标记</span><button class="tab" onclick="clrTagHide()">清除</button></div>
+      <div class="ti" style="text-align:left;opacity:0.9;margin-bottom:0.3rem">只隐藏标签本身（如 &lt;think&gt;&lt;/think&gt;），保留标签包裹的内容。与上方标签过滤互相独立</div>
+      <div class="tghide-chips" id="tghChips"></div>
+      <div class="ctr"><input class="ctin" id="tghInp" type="text" placeholder="输入要隐藏标记的标签名"><button class="ctb" onclick="addTagHide()">添加</button></div>
+      <div class="ti" id="tghStatus"></div>
+      <div style="border-top:1px solid var(--border);margin-top:0.4rem;padding-top:0.4rem">
+        <div class="tph"><span class="ptitle" style="margin:0">🔖 单标签隐藏</span><button class="tab" onclick="clrSingleTagHide()">清除</button></div>
+        <div class="ti" style="text-align:left;opacity:0.9;margin-bottom:0.3rem">隐藏没有包裹内容的单个标签（如 &lt;场景描写&gt;），隐藏后留一个空格</div>
+        <div class="tghide-chips" id="stghChips"></div>
+        <div class="ctr"><input class="ctin" id="stghInp" type="text" placeholder="输入单个标签名"><button class="ctb" onclick="addSingleTagHide()">添加</button></div>
+        <div class="ti" id="stghStatus"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" id="ptP">
+    <div class="tph"><span class="ptitle" style="margin:0">🏷️ 预设不看标签</span>
+      <div style="display:flex;align-items:center;gap:0.5rem">
+        <label style="font-size:0.64rem;color:var(--text-dim);display:flex;align-items:center;gap:0.3rem;cursor:pointer">
+          <input type="checkbox" id="ptOn" onchange="togPresetOn()" style="accent-color:var(--accent)"> 启用
+        </label>
+      </div>
+    </div>
+    <div class="ti" style="text-align:left;opacity:0.9;margin-bottom:0.4rem">预设通用于所有聊天记录，导入后自动隐藏这些标签</div>
+    <div id="ptBody" style="opacity:0.4;pointer-events:none">
+      <div class="tgc" id="ptTags"></div>
+      <div class="ctr"><input class="ctin" id="ptInp" type="text" placeholder="手动输入标签名，回车添加"><button class="ctb" onclick="addPresetTag()">添加</button></div>
+      <div class="sub-label" style="margin-top:0.5rem">📋 从当前记录中选取</div>
+      <div class="preset-pick-list" id="ptPickList"></div>
+    </div>
+  </div>
+
+  <div class="panel" id="srP">
+    <input class="si" id="sinp" type="text" placeholder="搜索聊天内容...">
+    <div class="scnt" id="scnt"></div>
+    <div class="sr-nav" id="srNav" style="display:none">
+      <button class="sr-nav-btn" onclick="srJump(-1)">↑ 上一条</button>
+      <span class="sr-nav-info" id="srPos"></span>
+      <button class="sr-nav-btn" onclick="srJump(1)">下一条 ↓</button>
+    </div>
+    <div style="display:flex;gap:0.35rem;margin-top:0.5rem;align-items:center">
+      <span style="font-size:0.68rem;color:var(--text-dim);white-space:nowrap">跳转楼层</span>
+      <input class="si" id="floorInp" type="number" min="1" placeholder="输入楼层号" style="flex:1;-moz-appearance:textfield">
+      <button class="ctb" onclick="goFloor()">跳转</button>
+    </div>
+    <div class="scnt" id="floorInfo"></div>
+  </div>
+
+  <div class="panel" id="exP">
+    <div class="ptitle">导出</div>
+    <div class="ti" style="text-align:left;opacity:0.9;margin-bottom:0.5rem">将当前聊天记录按楼层分章导出为 TXT 文件</div>
+    <div style="display:flex;gap:0.35rem;margin-bottom:0.5rem;align-items:center">
+      <span style="font-size:0.72rem;color:var(--text-dim);white-space:nowrap">文件名</span>
+      <input class="si" id="exName" type="text" placeholder="留空则使用角色名" style="flex:1">
+    </div>
+    <div style="border-top:1px solid var(--border);margin-top:0.5rem;padding-top:0.5rem">
+      <div class="ptitle">章节设置</div>
+      <div style="margin-bottom:0.4rem">
+        <div class="ti" style="text-align:left;opacity:0.9;margin-bottom:0.3rem">User 内容</div>
+        <div class="tmtg">
+          <button class="tmb ah" id="exU_sep" onclick="setUserMode('sep')">独立章节</button>
+          <button class="tmb" id="exU_merge_prev" onclick="setUserMode('merge_prev')">合并到上一条</button>
+          <button class="tmb" id="exU_merge_next" onclick="setUserMode('merge_next')">合并到下一条</button>
+          <button class="tmb" id="exU_skip" onclick="setUserMode('skip')">不导出</button>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem;margin-bottom:0.4rem">
+        <label style="font-size:0.72rem;color:var(--text-dim);display:flex;align-items:center;gap:0.35rem;cursor:pointer">
+          <input type="checkbox" id="exUserNm" checked style="accent-color:var(--accent)"> User 章节名
+        </label>
+        <label style="font-size:0.72rem;color:var(--text-dim);display:flex;align-items:center;gap:0.35rem;cursor:pointer">
+          <input type="checkbox" id="exCharNm" checked style="accent-color:var(--accent)"> Char 章节名
+        </label>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.5rem">
+        <span style="font-size:0.72rem;color:var(--text-dim)">章节号</span>
+        <div class="tmtg" style="margin:0">
+          <button class="tmb ah" id="exNumCn" onclick="setChNum('cn')">中文</button>
+          <button class="tmb" id="exNumAr" onclick="setChNum('ar')">数字</button>
+        </div>
+      </div>
+    </div>
+    <div style="border-top:1px solid var(--border);margin-top:0.5rem;padding-top:0.5rem">
+      <div style="display:flex;align-items:center;gap:0.6rem;margin-bottom:0.4rem">
+        <label style="font-size:0.72rem;color:var(--text-dim);display:flex;align-items:center;gap:0.35rem;cursor:pointer">
+          <input type="checkbox" id="exTitleOn" onchange="togExTitle()" style="accent-color:var(--accent)"> 标题检索
+        </label>
+      </div>
+      <div id="exTitleBody" style="opacity:0.4;pointer-events:none">
+        <div class="ti" style="text-align:left;opacity:0.9;margin-bottom:0.4rem">从 Char 正文中提取章节标题，未检索到的楼层显示角色名</div>
+        <div style="display:flex;gap:0.35rem;margin-bottom:0.4rem;align-items:center;flex-wrap:wrap">
+          <span style="font-size:0.72rem;color:var(--text-dim);white-space:nowrap">标签</span>
+          <input class="si" id="exTag" type="text" placeholder="如 [title] 或 第*章 或 标题" style="flex:1;min-width:80px">
+          <div class="tmtg" style="margin:0">
+            <button class="tmb ah" id="exModeAfter" onclick="setExMode('after')">后</button>
+            <button class="tmb" id="exModeWrap" onclick="setExMode('wrap')">包裹</button>
+          </div>
+        </div>
+        <div class="ti" style="text-align:left;opacity:0.7;margin-bottom:0.4rem;font-size:0.58rem">「后」= 提取关键词后面的文字，支持 * 通配符 ·「包裹」= 提取 &lt;标签&gt;...&lt;/标签&gt; 内的文字</div>
+        <button class="ctb" style="width:100%;padding:0.35rem;margin-bottom:0.4rem" onclick="previewToc()">🔍 预览目录</button>
+        <div id="exTocPreview" style="max-height:12em;overflow-y:auto;font-size:0.62rem;color:var(--text-dim);line-height:1.6"></div>
+      </div>
+    </div>
+    <button class="ctb" style="width:100%;padding:0.5rem;margin-top:0.5rem" onclick="exportTxt()">📄 导出为 TXT</button>
+  </div>
+
+  <div class="panel" id="hlP">
+    <div class="ptitle">功能说明</div>
+
+    <div class="help-sec" onclick="this.classList.toggle('open')">
+      <div class="help-hd">美化</div>
+      <div class="help-bd">
+        <b>阅读格式</b> — 小说（连续排版）、对话（气泡样式）、剧本（分场景）三种阅读模式。<br>
+        <b>字号</b> — 小 / 中 / 大 三档。<br>
+        <b>主题</b> — 酒馆·夜/昼、黑白·夜/昼 四套预设主题。浅色和深色系各有多种主色可选，切换后全局生效。<br>
+        <b>字体</b> — 正文字体和标题字体可分别选择，支持中英文多种字体。
+      </div>
+    </div>
+
+    <div class="help-sec" onclick="this.classList.toggle('open')">
+      <div class="help-hd">标签</div>
+      <div class="help-bd">
+        过滤角色消息中的 XML 标签内容（如 &lt;think&gt;、&lt;OOC&gt; 等），不影响用户消息。<br>
+        <b>隐藏模式</b> — 点击标签将其内容隐藏，其余正常显示。<br>
+        <b>只看模式</b> — 点击标签只看该标签内容，隐藏其余标签。<br>
+        支持手动添加标签名。点击「清除」重置所有过滤。<br><br>
+        <b>自定义区间隐藏</b> — 输入起始标记和结束标记，隐藏两者之间的全部内容（含标记本身）。可指定生效楼层范围（留空则全部生效）。勾选「正则」可使用正则表达式匹配。适合隐藏跨标签内容、特定格式文本等。导出时同样生效。<br><br>
+        <b>隐藏标签标记</b> — 只隐藏标签本身（如 &lt;think&gt;、&lt;/think&gt;），但保留标签包裹的正文内容。与标签过滤功能互相独立，不冲突。适合想看内容但不想看到 XML 标记符号的场景。<br>
+        <b>单标签隐藏</b> — 隐藏没有包裹内容的单个标签（如 &lt;场景描写&gt;），隐藏后留一个空格。适合清理装饰性或提示性的独立标签。
+      </div>
+    </div>
+
+    <div class="help-sec" onclick="this.classList.toggle('open')">
+      <div class="help-hd">预设</div>
+      <div class="help-bd">
+        预设不看标签，跨聊天记录通用。启用后每次导入都自动隐藏预设的标签。<br>
+        可手动输入标签名或从当前记录的标签列表中选取。数据保存在本地，不会丢失。
+      </div>
+    </div>
+
+    <div class="help-sec" onclick="this.classList.toggle('open')">
+      <div class="help-hd">菜单</div>
+      <div class="help-bd">
+        <b>折叠长消息</b> — 超过 2000 字的消息自动折叠，点击可展开。<br>
+        <b>显示字数</b> — 每条消息下方显示字数统计。若有标签被过滤，同时显示原文字数。<br>
+        <b>隐藏昵称</b> — 将正文中出现的角色名替换遮挡，可选遮挡样式。支持自动隐藏 User 名称，也可自定义添加需要隐藏的昵称。<br>
+        <b>注释处理</b> — 控制 &lt;!-- 注释 --&gt; 的显示方式：显示原文、占位隐藏（显示提示）、完全隐藏。<br>
+        <b>关键词打码</b> — 截图分享时一键遮挡敏感词。添加关键词后开启，可选打码样式。
+      </div>
+    </div>
+
+    <div class="help-sec" onclick="this.classList.toggle('open')">
+      <div class="help-hd">搜索</div>
+      <div class="help-bd">
+        输入关键词实时过滤消息，显示匹配数量。支持上/下一条跳转导航，搜索结果高亮定位。<br>
+        <b>跳转楼层</b> — 输入楼层号直接跳转到对应消息。
+      </div>
+    </div>
+
+    <div class="help-sec" onclick="this.classList.toggle('open')">
+      <div class="help-hd">其他 · 导出</div>
+      <div class="help-bd">
+        将聊天记录导出为 TXT 文件，阅读器可自动识别章节目录。<br>
+        <b>文件名</b> — 自定义导出文件名，留空默认使用角色名。<br>
+        <b>User 内容</b> — 四种模式：独立章节、合并到上一条 Char、合并到下一条 Char、不导出。<br>
+        <b>章节名</b> — 分别控制 User 和 Char 的章节标题是否显示名字。<br>
+        <b>章节号</b> — 中文（第一章）或数字（第1章）。<br>
+        <b>标题检索</b> — 从 Char 正文中提取章节标题。「后」模式提取关键词后面的文字，支持 * 通配符（如「第*章」）。「包裹」模式提取 &lt;标签&gt;...&lt;/标签&gt; 内的文字。<br>
+        <b>预览目录</b> — 导出前可预览章节目录，检索到标题的高亮显示，未检索到的显示 ⚠️。<br>
+        导出时自动应用标签过滤、注释处理，隐藏的占位符不会出现在导出文件中。
+      </div>
+    </div>
+
+    <div class="help-sec" onclick="this.classList.toggle('open')">
+      <div class="help-hd">其他功能</div>
+      <div class="help-bd">
+        <b>Swipe 切换</b> — 有多个 Swipe 的消息会显示左右切换按钮。<br>
+        <b>阅读位置</b> — 自动记忆上次阅读位置，再次打开同一记录自动跳转。首页显示「上次阅读到 xx 楼」，点击可快速跳转。<br>
+        <b>进度条</b> — 顶部显示阅读进度。<br>
+        <b>返回顶部</b> — 向下滚动后右下角出现 ↑ 按钮。<br>
+        <b>支持格式</b> — SillyTavern (.jsonl)、Claude (.json)、ChatGPT (.json) 聊天记录。支持拖拽或点击上传。
+      </div>
+    </div>
+  </div>
+  </div>
+  <div class="stats-bar" id="stb"></div>
+
+  <div class="rc novel-mode fs-m" id="rc"></div>
+</div>
+
+<button class="sctop" id="sctop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+const $=id=>document.getElementById(id);
+
+// Fonts
+const BF=[
+  ['霞鹜文楷',"'LXGW WenKai',serif"],['思源宋体',"'Noto Serif SC',serif"],
+  ['思源黑体',"'Noto Sans SC',sans-serif"],['站酷小薇',"'ZCOOL XiaoWei',serif"],
+  ['Garamond',"'Cormorant Garamond',serif"],['Lora',"'Lora',serif"],
+  ['Merriweather',"'Merriweather',serif"],['Inter',"'Inter',sans-serif"],
+  ['Quicksand',"'Quicksand',sans-serif"],['Space Mono',"'Space Mono',monospace"],
+  ['Caveat',"'Caveat',cursive"],['系统默认',"system-ui,sans-serif"]
+];
+const DF=[
+  ['马上正',"'Ma Shan Zheng',cursive"],['执芒行',"'Zhi Mang Xing',cursive"],
+  ['流剑毛草',"'Liu Jian Mao Cao',cursive"],['Playfair',"'Playfair Display',serif"],
+  ['Sacramento',"'Sacramento',cursive"],['Satisfy',"'Satisfy',cursive"]
+];
+let cBF=0,cDF=0;
+
+function initFC(){
+  $('bfg').innerHTML=BF.map((f,i)=>`<div class="fc${i===0?' active':''}" style="font-family:${f[1]}" onclick="setBF(${i},this)">${f[0]}</div>`).join('');
+  $('dfg').innerHTML=DF.map((f,i)=>`<div class="fc${i===0?' active':''}" style="font-family:${f[1]}" onclick="setDF(${i},this)">${f[0]}</div>`).join('');
+}
+
+function setBF(i,el){
+  cBF=i;document.body.style.fontFamily=BF[i][1];
+  document.querySelectorAll('#bfg .fc').forEach(c=>c.classList.remove('active'));el.classList.add('active');
+  savePref();
+}
+function setDF(i,el){
+  cDF=i;const f=DF[i][1];
+  $('ct').style.fontFamily=f;$('utitle').style.fontFamily=f;
+  document.querySelectorAll('#dfg .fc').forEach(c=>c.classList.remove('active'));el.classList.add('active');
+  savePref();
+}
+
+// Data
+let msgs=[],hdr={},mode='novel',fs='m',srch='';
+let dTags={},hTags=new Set(),sTags=new Set(),tMode='hide',cTags=new Set();
+
+// File
+$('bb').onclick=()=>$('fi').click();
+$('fi').onchange=e=>{if(e.target.files[0])loadF(e.target.files[0])};
+$('dz').ondragover=e=>{e.preventDefault();$('dz').classList.add('dragover')};
+$('dz').ondragleave=()=>$('dz').classList.remove('dragover');
+$('dz').ondrop=e=>{e.preventDefault();$('dz').classList.remove('dragover');if(e.dataTransfer.files[0])loadF(e.dataTransfer.files[0])};
+
+function loadF(file){
+  const r=new FileReader();
+  r.onload=e=>{try{
+    let t=e.target.result;
+    // Strip BOM
+    if(t.charCodeAt(0)===0xFEFF)t=t.slice(1);
+    const trimmed=t.trim();
+    const isJsonl=file.name.toLowerCase().endsWith('.jsonl')||(trimmed.split('\n').length>1&&trimmed[0]==='{');
+    if(isJsonl){pJL(t)}else{
+      try{pJS(JSON.parse(t))}catch(pe){
+        // Fallback: maybe it's jsonl without .jsonl extension
+        if(trimmed[0]==='{')pJL(t);else throw pe;
+      }
+    }
+    if(!msgs.length){alert('未能解析出消息');return}
+    saveLastImport(file.name);
+    detTags();showR();
+  }catch(er){alert('解析失败: '+er.message)}};
+  r.readAsText(file);
+}
+
+function pJL(t){
+  const ls=t.trim().split('\n').filter(l=>l.trim());msgs=[];hdr={};
+  for(let i=0;i<ls.length;i++){let o;try{o=JSON.parse(ls[i])}catch(e){continue}
+    if(i===0&&(o.user_name||o.character_name||o.chat_metadata)){hdr={u:o.user_name||'User',c:o.character_name||'Char'};continue}
+    if(o.mes!==undefined||o.message!==undefined||o.content!==undefined){
+      const tx=(o.mes||o.message||o.content||'').toString().trim();if(!tx)continue;
+      let rl=o.is_user===true?'user':o.is_user===false?'char':o.is_system===true?'sys':
+        o.role?((o.role==='user'||o.role==='human')?'user':o.role==='system'?'sys':'char'):'char';
+      let nm=o.name||(rl==='user'?(hdr.u||'User'):rl==='char'?(hdr.c||'Char'):'System');
+      let ts='';if(o.send_date){if(typeof o.send_date==='number'){const d=new Date(o.send_date);if(!isNaN(d))ts=fd(d)}else ts=String(o.send_date)}
+      const swArr=o.swipes&&o.swipes.length>1?o.swipes:[];
+      const swId=swArr.length>1&&typeof o.swipe_id==='number'?Math.min(o.swipe_id,swArr.length-1):0;
+      msgs.push({rl,nm,tx,ts,sw:swArr,si:swId});
+    }}
+  if(!hdr.u){const u=msgs.find(m=>m.rl==='user'),c=msgs.find(m=>m.rl==='char');hdr={u:u?u.nm:'User',c:c?c.nm:'Char'}}
+}
+
+function pJS(d){
+  msgs=[];hdr={};
+  if(d.chat_messages){d.chat_messages.forEach(i=>{const rl=i.sender||i.role||'';let tx=typeof i.text==='string'?i.text:typeof i.content==='string'?i.content:Array.isArray(i.content)?i.content.filter(c=>c.type==='text').map(c=>c.text).join('\n'):'';if(tx){const r=(rl==='human'||rl==='user')?'user':'char';msgs.push({rl:r,nm:r==='user'?'User':'Claude',tx:tx.trim(),ts:'',sw:[],si:0})}});hdr={u:'User',c:'Claude'};return}
+  if(d.mapping){Object.values(d.mapping).filter(function(n){return n.message&&n.message.content&&n.message.content.parts}).sort(function(a,b){return(a.message.create_time||0)-(b.message.create_time||0)}).forEach(function(n){var r=n.message.author&&n.message.author.role,tx=n.message.content.parts.filter(function(p){return typeof p==='string'}).join('\n');if(tx&&(r==='user'||r==='assistant'))msgs.push({rl:r==='user'?'user':'char',nm:r==='user'?'User':'ChatGPT',tx:tx.trim(),ts:'',sw:[],si:0})});hdr={u:'User',c:'ChatGPT'};return}
+  if(Array.isArray(d)){d.forEach(i=>{const rl=i.role||i.sender||'';let tx=typeof i.content==='string'?i.content:typeof i.text==='string'?i.text:typeof i.mes==='string'?i.mes:Array.isArray(i.content)?i.content.filter(c=>c.type==='text').map(c=>c.text).join('\n'):'';if(tx){const r=(rl==='user'||rl==='human'||rl==='Human')?'user':rl==='system'?'sys':'char';msgs.push({rl:r,nm:i.name||(r==='user'?'User':'Assistant'),tx:tx.trim(),ts:'',sw:[],si:0})}});hdr={u:'User',c:'Assistant'}}
+  if(!msgs.length&&d.messages&&Array.isArray(d.messages))pJS(d.messages);
+}
+
+function fd(d){const p=n=>String(n).padStart(2,'0');return`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`}
+
+// Tags - only detect in char messages
+function detTags(){
+  dTags={};const re=/<([a-zA-Z_\u4e00-\u9fff\u3400-\u4dbf][\w\u4e00-\u9fff\u3400-\u4dbf\-.:]*)[^>]*>/g;const reClose=/<\/([a-zA-Z_\u4e00-\u9fff\u3400-\u4dbf][\w\u4e00-\u9fff\u3400-\u4dbf\-.:]*)\s*>/g;
+  const skip=new Set(['br','b','i','u','em','strong','p','div','span','hr','img','a','ul','ol','li','h1','h2','h3','h4','h5','h6','table','tr','td','th','thead','tbody','blockquote','pre','code']);
+  for(const m of msgs){if(m.rl!=='char')continue;let mt;const seen=new Set();
+    while((mt=re.exec(m.tx))!==null){const tg=mt[1].toLowerCase();if(!skip.has(tg)&&!tg.startsWith('!')&&!seen.has(tg)){dTags[tg]=(dTags[tg]||0)+1;seen.add(tg)}}
+    re.lastIndex=0;
+    while((mt=reClose.exec(m.tx))!==null){const tg=mt[1].toLowerCase();if(!skip.has(tg)&&!seen.has(tg)){dTags[tg]=(dTags[tg]||0)+1;seen.add(tg)}}
+    reClose.lastIndex=0;
+    if(/```[\s\S]*?```/.test(m.tx))dTags['```代码块```']=(dTags['```代码块```']||0)+1}
+  for(const ct of cTags){if(!(ct in dTags)){let c=0;for(const m of msgs)if(m.rl==='char'&&m.tx.toLowerCase().includes(`<${ct.toLowerCase()}`))c++;dTags[ct]=c}}
+}
+
+function renderChips(){
+  let h='';Object.entries(dTags).sort(function(a,b){return b[1]-a[1]}).forEach(function(entry){var tg=entry[0],ct=entry[1];
+    let cl='tgchip';if(tMode==='hide'&&hTags.has(tg))cl+=' ht';if(tMode==='show'&&sTags.has(tg))cl+=' st';
+    h+=`<div class="${cl}" onclick="togTg('${tg.replace(/'/g,"\\'")}')">${esc(tg)}<span class="tcc">${ct}</span></div>`;
+  });$('tgc').innerHTML=h;updSt();
+}
+function togTg(tg){if(tMode==='hide'){hTags.has(tg)?hTags.delete(tg):hTags.add(tg)}else{sTags.has(tg)?sTags.delete(tg):sTags.add(tg)}renderChips();render()}
+function setTM(m){tMode=m;hTags.clear();sTags.clear();$('mhb').className='tmb'+(m==='hide'?' ah':'');$('msb').className='tmb'+(m==='show'?' as':'');$('tmi').textContent=m==='hide'?'点击标签 → 隐藏角色消息中该标签内容':'点击标签 → 只显示该标签内容，隐藏其他标签';renderChips();render()}
+function clrTF(){hTags.clear();sTags.clear();renderChips();render()}
+function addCT(){const v=$('cti').value.trim().toLowerCase();if(!v)return;cTags.add(v);let c=0;for(const m of msgs)if(m.rl==='char'&&m.tx.toLowerCase().includes(`<${v}`))c++;dTags[v]=c;$('cti').value='';renderChips()}
+$('cti').onkeydown=e=>{if(e.key==='Enter')addCT()};
+function updSt(){const s=$('tfs');if(tMode==='hide'&&hTags.size)s.textContent=`隐藏 ${hTags.size} 个标签`;else if(tMode==='show'&&sTags.size)s.textContent=`只看 ${sTags.size} 个标签（其余标签内容隐藏）`;else s.textContent=''}
+
+// ═══ Custom Hide Rules ═══
+let chRules=[];
+function addChRule(){
+  const s=$('chrStart').value,e=$('chrEnd').value;
+  if(!s||!e){alert('请填写起始和结束标记');return}
+  const ff=parseInt($('chrFloorFrom').value)||0,ft=parseInt($('chrFloorTo').value)||0;
+  const isRe=$('chrRegex').checked;
+  // Validate regex if checked
+  if(isRe){try{new RegExp(s);new RegExp(e)}catch(err){alert('正则表达式语法错误: '+err.message);return}}
+  chRules.push({s,e,ff:ff||0,ft:ft||0,isRe});
+  $('chrStart').value='';$('chrEnd').value='';$('chrFloorFrom').value='';$('chrFloorTo').value='';$('chrRegex').checked=false;
+  renderChRules();render();
+}
+function removeChRule(i){chRules.splice(i,1);renderChRules();render()}
+function clrChRules(){chRules=[];renderChRules();render()}
+function renderChRules(){
+  if(!chRules.length){$('chrList').innerHTML='';$('chrStatus').textContent='';return}
+  let h='';
+  chRules.forEach((r,i)=>{
+    const rangeStr=r.ff||r.ft?` <span class="chr-range">#${r.ff||1}~${r.ft||'末尾'}</span>`:'';
+    const reFlag=r.isRe?' <span class="chr-range">[正则]</span>':'';
+    h+=`<div class="chr-item"><span class="chr-pat">${esc(r.s)}</span><span class="chr-sep">→</span><span class="chr-pat">${esc(r.e)}</span>${rangeStr}${reFlag}<button class="chr-del" onclick="removeChRule(${i})">✕</button></div>`;
+  });
+  $('chrList').innerHTML=h;
+  $('chrStatus').textContent=`${chRules.length} 条自定义隐藏规则生效中`;
+}
+function applyChRules(tx,floor){
+  if(!chRules.length)return tx;
+  let r=tx;
+  for(const rule of chRules){
+    // Check floor range
+    if(rule.ff&&floor<rule.ff)continue;
+    if(rule.ft&&floor>rule.ft)continue;
+    try{
+      let re;
+      if(rule.isRe){
+        re=new RegExp(rule.s+'[\\s\\S]*?'+rule.e,'gi');
+      }else{
+        re=new RegExp(eR(rule.s)+'[\\s\\S]*?'+eR(rule.e),'gi');
+      }
+      r=r.replace(re,'[自定义 已隐藏]');
+    }catch(e){}
+  }
+  return r;
+}
+$('chrStart').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$('chrEnd').focus()}};
+$('chrEnd').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();addChRule()}};
+
+function applyTF(tx,rl){
+  if(rl!=='char')return tx;
+  if(tMode==='hide'&&hTags.size>0){
+    let r=tx;for(const tg of hTags){
+      if(tg==='```代码块```'){r=r.replace(/```[\s\S]*?```/g,'[代码块已隐藏]');continue}
+      // Complete pairs
+      r=r.replace(new RegExp(`<${eR(tg)}[^>]*>[\\s\\S]*?<\\/${eR(tg)}>`,'gi'),`[${tg} 已隐藏]`);
+      r=r.replace(new RegExp(`<${eR(tg)}[^>]*/\\s*>`,'gi'),'');
+      // Orphan closing tag (truncated: missing open tag)
+      r=r.replace(new RegExp(`^[\\s\\S]*?<\\/${eR(tg)}\\s*>`,'gi'),`[${tg} 已隐藏]`);
+      // Unclosed open tag (truncated: missing close tag)
+      if(r.toLowerCase().includes(`<${tg.toLowerCase()}`))r=r.replace(new RegExp(`<${eR(tg)}[^>]*>[\\s\\S]*$`,'gi'),`[${tg} 已隐藏]`);
+    }return r;
+  }
+  if(tMode==='show'&&sTags.size>0){
+    let r=tx;const all=Object.keys(dTags);
+    for(const tg of all){if(sTags.has(tg))continue;
+      if(tg==='```代码块```'){r=r.replace(/```[\s\S]*?```/g,'[代码块已隐藏]');continue}
+      // Complete pairs
+      r=r.replace(new RegExp(`<${eR(tg)}[^>]*>[\\s\\S]*?<\\/${eR(tg)}>`,'gi'),`[${tg} 已隐藏]`);
+      r=r.replace(new RegExp(`<${eR(tg)}[^>]*/\\s*>`,'gi'),'');
+      // Orphan closing tag
+      r=r.replace(new RegExp(`^[\\s\\S]*?<\\/${eR(tg)}\\s*>`,'gi'),`[${tg} 已隐藏]`);
+      // Unclosed open tag
+      if(r.toLowerCase().includes(`<${tg.toLowerCase()}`))r=r.replace(new RegExp(`<${eR(tg)}[^>]*>[\\s\\S]*$`,'gi'),`[${tg} 已隐藏]`);
+    }return r;
+  }
+  return tx;
+}
+
+// Theme
+const lightColors=[
+  {name:'樱粉',clr:'#f08aaa',bg:'#fff5f8'},
+  {name:'天蓝',clr:'#5a9ace',bg:'#f0f5fa'},
+  {name:'薄荷绿',clr:'#5aaa8a',bg:'#f0faf5'},
+  {name:'米黄',clr:'#c8a86a',bg:'#faf6ee'},
+  {name:'薰紫',clr:'#9a7acc',bg:'#f5f0fa'},
+  {name:'橘暖',clr:'#e08850',bg:'#faf4ee'}
+];
+const darkColors=[
+  {name:'赛博粉',clr:'#ff2a7a',bg:'#08080f',usr:'#00d4ff'},
+  {name:'欧式金',clr:'#d4aa5a',bg:'#161220',usr:'#88a0c8'},
+  {name:'Ins紫',clr:'#c13584',bg:'#0f0f1a',usr:'#405de6'},
+  {name:'翡翠',clr:'#40c890',bg:'#0a1210',usr:'#6ac0d0'},
+  {name:'冰蓝',clr:'#4aa0e0',bg:'#080c14',usr:'#a0c0ff'},
+  {name:'血月红',clr:'#cc4444',bg:'#120808',usr:'#e0a080'}
+];
+
+function initThClrs(){
+  let lh='';lightColors.forEach((c,i)=>{
+    lh+=`<div class="clr-opt lt" style="background:linear-gradient(135deg,${c.bg},${c.clr}30)" onclick="setLightTh(${i},this)"><span>${c.name}</span></div>`;
+  });$('ltClrs').innerHTML=lh;
+  let dh='';darkColors.forEach((c,i)=>{
+    dh+=`<div class="clr-opt" style="background:linear-gradient(135deg,${c.bg},${c.clr}40);border-color:#333" onclick="setDarkTh(${i},this)"><span>${c.name}</span></div>`;
+  });$('dkClrs').innerHTML=dh;
+}
+
+function clearThActive(){document.querySelectorAll('.thc').forEach(c=>c.classList.remove('active'));document.querySelectorAll('.clr-opt').forEach(c=>c.classList.remove('active'))}
+function clearInlineThProps(){document.body.style.removeProperty('--bg');document.documentElement.style.removeProperty('--light-clr');document.documentElement.style.removeProperty('--dark-clr');document.documentElement.style.removeProperty('--user-color')}
+
+function setTh(t,el){
+  clearInlineThProps();
+  document.body.className='theme-'+t;
+  clearThActive();if(el)el.classList.add('active');
+  document.body.style.fontFamily=BF[cBF][1];
+  const df=DF[cDF][1];$('ct').style.fontFamily=df;$('utitle').style.fontFamily=df;
+  savePref();
+}
+
+function setLightTh(i,el){
+  clearInlineThProps();
+  const c=lightColors[i];
+  document.body.className='theme-light';
+  document.documentElement.style.setProperty('--light-clr',c.clr);
+  document.body.style.setProperty('--bg',c.bg);
+  clearThActive();if(el)el.classList.add('active');
+  document.body.style.fontFamily=BF[cBF][1];
+  const df=DF[cDF][1];$('ct').style.fontFamily=df;$('utitle').style.fontFamily=df;
+  savePref();
+}
+
+function setDarkTh(i,el){
+  clearInlineThProps();
+  const c=darkColors[i];
+  document.body.className='theme-dark';
+  document.documentElement.style.setProperty('--dark-clr',c.clr);
+  document.body.style.setProperty('--bg',c.bg);
+  if(c.usr)document.documentElement.style.setProperty('--user-color',c.usr);
+  clearThActive();if(el)el.classList.add('active');
+  document.body.style.fontFamily=BF[cBF][1];
+  const df=DF[cDF][1];$('ct').style.fontFamily=df;$('utitle').style.fontFamily=df;
+  savePref();
+}
+
+// Show
+function showR(){
+  $('US').style.display='none';$('RS').style.display='block';
+  $('ct').textContent=hdr.c||'聊天记录';$('ct').style.fontFamily=DF[cDF][1];
+  $('cnm').innerHTML=`<span class="un">${esc(hdr.u)}</span> × <span class="cn2">${esc(hdr.c)}</span>`;
+  const uc=msgs.filter(m=>m.rl==='user').length,cc=msgs.filter(m=>m.rl==='char').length,tc=msgs.reduce((s,m)=>s+m.tx.length,0);
+  $('stb').innerHTML=`<div>消息 <span>${msgs.length}</span></div><div>${esc(hdr.u)} <span>${uc}</span></div><div>${esc(hdr.c)} <span>${cc}</span></div><div>字数 <span>${tc.toLocaleString()}</span></div><div>标签 <span>${Object.keys(dTags).length}</span></div>`;
+  // Apply preset tags
+  applyPresetTags();
+  renderChips();renderTagHideChips();renderSingleTagHideChips();render();
+  // Auto-scroll to last read position if same chat
+  tryRestoreReadPos();
+}
+
+// Render
+function render(){
+  let fl=msgs.slice();
+  if(srch)fl=fl.filter(m=>m.tx.toLowerCase().includes(srch.toLowerCase()));
+  $('scnt').textContent=srch?`找到 ${fl.length} 条`:'';
+  let h='';const rc=$('rc');
+  // Track original floor number for each message
+  const floorMap=new Map();
+  msgs.forEach((m,i)=>floorMap.set(m,i+1));
+
+  if(mode==='novel'){
+    rc.className=`rc novel-mode fs-${fs}`;
+    fl.forEach((m,i)=>{const cls=m.rl==='user'?'user':m.rl==='sys'?'system':'assistant';const ctxt=m.sw.length?m.sw[m.si]:m.tx;const fn=floorMap.get(m);const dt=applySingleTagHide(applyTagHide(applyChRules(applyTF(ctxt,m.rl),fn)));
+      let swh='';if(m.sw.length>1){swh=`<div class="swi"><button class="sw-btn" onclick="swMsg(${fn},-1)">←</button><span class="sw-cnt">${m.si+1}/${m.sw.length}</span><button class="sw-btn" onclick="swMsg(${fn},1)">→</button></div>`}
+      const dLen=getDisplayLen(ctxt,m.rl,fn);const oLen=ctxt.length;
+      const shouldFold=foldOn&&dLen>FOLD_LIMIT;
+      const foldCls=shouldFold?' folded':'';
+      const foldBt=shouldFold?`<button class="fold-btn" onclick="togFoldMsg(${fn})">展开全文 ▼</button>`:'';
+      const wcHtml=wcOn?`<div class="msg-wc">${dLen.toLocaleString()} 字${dLen!==oLen?' (原文 '+oLen.toLocaleString()+' 字)':''}</div>`:'';
+      h+=`<div class="mb${foldCls}" data-floor="${fn}" id="floor-${fn}"><div class="stag"><span class="flr">#${fn}</span><span class="n ${cls}">${esc(m.nm)}</span>${m.ts?`<span class="ts2">${esc(m.ts)}</span>`:''}</div><div class="mt">${fmt(dt)}</div>${foldBt}${swh}${wcHtml}</div>`;
+      if((i+1)%20===0&&i<fl.length-1)h+='<div class="dv">· · ·</div>'});
+  }else if(mode==='chat'){
+    rc.className=`rc chat-mode fs-${fs}`;
+    fl.forEach(m=>{const bc=m.rl==='user'?'ub':m.rl==='sys'?'syb':'cb';const ctxt=m.sw.length?m.sw[m.si]:m.tx;const fn=floorMap.get(m);const dt=applySingleTagHide(applyTagHide(applyChRules(applyTF(ctxt,m.rl),fn)));
+      let swh='';if(m.sw.length>1){swh=`<div class="swi"><button class="sw-btn" onclick="swMsg(${fn},-1)">←</button><span class="sw-cnt">${m.si+1}/${m.sw.length}</span><button class="sw-btn" onclick="swMsg(${fn},1)">→</button></div>`}
+      const dLen=getDisplayLen(ctxt,m.rl,fn);const oLen=ctxt.length;
+      const shouldFold=foldOn&&dLen>FOLD_LIMIT;
+      const foldCls=shouldFold?' folded':'';
+      const foldBt=shouldFold?`<button class="fold-btn" onclick="togFoldMsg(${fn})">展开全文 ▼</button>`:'';
+      const wcHtml=wcOn?`<div class="msg-wc">${dLen.toLocaleString()} 字${dLen!==oLen?' (原文 '+oLen.toLocaleString()+' 字)':''}</div>`:'';
+      h+=`<div class="mb ${bc}${foldCls}" data-floor="${fn}" id="floor-${fn}"><div class="sl">#${fn} ${esc(m.nm)}</div><div class="bub">${fmt(dt)}</div>${foldBt}${swh}${wcHtml}</div>`});
+  }else{
+    rc.className=`rc script-mode fs-${fs}`;
+    fl.forEach((m,i)=>{const cls=m.rl==='user'?'user':m.rl==='sys'?'system':'assistant';const ctxt=m.sw.length?m.sw[m.si]:m.tx;const fn=floorMap.get(m);const dt=applySingleTagHide(applyTagHide(applyChRules(applyTF(ctxt,m.rl),fn)));
+      let swh='';if(m.sw.length>1){swh=`<div class="swi"><button class="sw-btn" onclick="swMsg(${fn},-1)">←</button><span class="sw-cnt">${m.si+1}/${m.sw.length}</span><button class="sw-btn" onclick="swMsg(${fn},1)">→</button></div>`}
+      const dLen=getDisplayLen(ctxt,m.rl,fn);const oLen=ctxt.length;
+      const shouldFold=foldOn&&dLen>FOLD_LIMIT;
+      const foldCls=shouldFold?' folded':'';
+      const foldBt=shouldFold?`<button class="fold-btn" onclick="togFoldMsg(${fn})">展开全文 ▼</button>`:'';
+      const wcHtml=wcOn?`<div class="msg-wc">${dLen.toLocaleString()} 字${dLen!==oLen?' (原文 '+oLen.toLocaleString()+' 字)':''}</div>`:'';
+      h+=`<div class="mb${foldCls}" data-floor="${fn}" id="floor-${fn}"><div class="stag ${cls}"><span class="flr">#${fn}</span> ${esc(m.nm)}</div><div class="mt">${fmt(dt)}</div>${foldBt}${swh}${wcHtml}</div>`;
+      if((i+1)%15===0&&i<fl.length-1)h+='<div class="sbk">— SCENE —</div>'});
+  }
+  rc.innerHTML=h;
+}
+
+function goFloor(){
+  const v=parseInt($('floorInp').value);
+  if(!v||v<1||v>msgs.length){$('floorInfo').textContent=`楼层范围：1 ~ ${msgs.length}`;return}
+  const el=document.getElementById('floor-'+v);
+  if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.transition='box-shadow 0.3s';el.style.boxShadow='0 0 0 2px var(--accent)';setTimeout(()=>{el.style.boxShadow=''},2000);$('floorInfo').textContent=`已跳转到第 ${v} 楼`}
+  else{$('floorInfo').textContent=`第 ${v} 楼当前被搜索过滤隐藏了`}
+}
+
+function swMsg(fn,dir){
+  const m=msgs[fn-1];if(!m||m.sw.length<2)return;
+  m.si=(m.si+dir+m.sw.length)%m.sw.length;
+  const sy=window.scrollY;render();window.scrollTo(0,sy);
+}
+
+function fmt(tx){
+  let s=tx;
+  s=s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  if(cmMode!=='show'){const cmR=cmMode==='fold'?'<span class="tgs">注释已隐藏</span>':'';s=s.replace(/&lt;!--[\s\S]*?--&gt;/g,cmR);s=s.replace(/&lt;!--[\s\S]*$/g,cmR);s=s.replace(/^[^&]*--&gt;/g,cmR);}
+  s=applyNmHide(s);
+  s=applyKwCensor(s);
+  s=s.replace(/\[([^\]]+)已隐藏\]/g,'<span class="tgs">$1已隐藏</span>');
+  if(srch){s=s.replace(new RegExp(`(${eR(srch)})`,'gi'),'<mark>$1</mark>')}
+  s=s.replace(/\*([^*]+)\*/g,'<em class="ac">$1</em>');
+  return s.split(/\n\n+/).map(p=>`<p>${p.split(/\n/).join('<br>')}</p>`).join('');
+}
+
+function esc(s){return s?s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'):''}
+function eR(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+
+// Controls
+function setMode(m,el){mode=m;document.querySelectorAll('.fmt-opt').forEach(b=>b.classList.toggle('active',b.dataset.mode===m));render();savePref()}
+function togP(id,btnId){const p=$(id);const was=p.classList.contains('visible');document.querySelectorAll('.panel').forEach(el=>el.classList.remove('visible'));['bhBtn','tgBtn','ptBtn','mnBtn','exBtn','hlBtn'].forEach(b=>{const el=$(b);if(el)el.classList.remove('active')});if(!was){p.classList.add('visible');if(btnId)$(btnId).classList.add('active');if(id==='srP')$('sinp').focus();if(id==='ptP')renderPresetPickList()}else if(id==='srP'){$('sinp').value='';srch='';render()}}
+$('sinp').oninput=e=>{srch=e.target.value;srIdx=-1;render();updSrNav()};
+function updSrNav(){
+  if(!srch){$('srNav').style.display='none';return}
+  const fl=msgs.filter(m=>m.tx.toLowerCase().includes(srch.toLowerCase()));
+  if(fl.length>0){$('srNav').style.display='flex';$('srPos').textContent=srIdx>=0?(srIdx+1)+'/'+fl.length:'—/'+fl.length}
+  else{$('srNav').style.display='none'}
+}
+let srIdx=-1;
+function srJump(dir){
+  if(!srch)return;
+  const fl=[];msgs.forEach((m,i)=>{if(m.tx.toLowerCase().includes(srch.toLowerCase()))fl.push(i+1)});
+  if(!fl.length)return;
+  if(srIdx<0)srIdx=dir>0?0:fl.length-1;
+  else srIdx=(srIdx+dir+fl.length)%fl.length;
+  const fn=fl[srIdx];
+  const el=document.getElementById('floor-'+fn);
+  if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.transition='box-shadow 0.3s';el.style.boxShadow='0 0 0 2px var(--accent)';setTimeout(()=>{el.style.boxShadow=''},2000)}
+  $('srPos').textContent=(srIdx+1)+'/'+fl.length;
+}
+$('floorInp').onkeydown=e=>{if(e.key==='Enter')goFloor()};
+const FS=['s','m','l'];
+function setFS(v,el){fs=v;document.querySelectorAll('[data-fs]').forEach(b=>b.classList.toggle('active',b.dataset.fs===v));render();savePref()}
+$('bk').onclick=()=>{saveReadPos();$('RS').style.display='none';$('US').style.display='flex';msgs=[];hdr={};srch='';$('sinp').value='';document.querySelectorAll('.panel').forEach(el=>el.classList.remove('visible'));hTags.clear();sTags.clear();cTags.clear();dTags={};tagHideSet.clear();singleTagHideSet.clear();nmEnabled=false;nmAutoOn=false;nmList.clear();cNmS=0;cmMode='fold';foldOn=false;wcOn=false;kwEnabled=false;kwList.clear();cKwS=0;$('foldSw').classList.remove('on');$('wcSw').classList.remove('on');$('nmOn').checked=false;$('nmAuto').checked=false;$('nmAutoInfo').textContent='';$('nmBody').style.opacity='0.4';$('nmBody').style.pointerEvents='none';$('kwOn').checked=false;$('kwBody').style.opacity='0.4';$('kwBody').style.pointerEvents='none';renderNmChips();renderKwChips();initNmStyles();initKwStyles();showLastRead()};
+
+window.onscroll=()=>{const s=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;$('pb').style.width=(h>0?(s/h)*100:0)+'%';$('sctop').classList.toggle('visible',s>400);const hdr2=document.querySelector('.reader-header');if(hdr2){hdr2.classList.toggle('header-compact',s>120)};trackReadPos()};
+
+// ═══ Fold & Word Count ═══
+let foldOn=false, wcOn=false;
+const FOLD_LIMIT=2000;
+function togFold(){foldOn=!foldOn;$('foldSw').classList.toggle('on',foldOn);render();savePref()}
+function togWC(){wcOn=!wcOn;$('wcSw').classList.toggle('on',wcOn);render()}
+function togFoldMsg(fn){
+  const el=document.getElementById('floor-'+fn);if(!el)return;
+  el.classList.toggle('folded');
+  const btn=el.querySelector('.fold-btn');
+  if(btn)btn.textContent=el.classList.contains('folded')?'展开全文 ▼':'收起 ▲';
+}
+function getDisplayLen(tx,rl,floor){
+  let t=tx;
+  t=applyTF(t,rl);
+  t=applyChRules(t,floor||0);
+  t=applyTagHide(t);
+  t=applySingleTagHide(t);
+  t=t.replace(/<[^>]*>/g,'');
+  return t.length;
+}
+
+// ═══ Name Hiding ═══
+let nmEnabled=false, nmAutoOn=false, nmList=new Set(), cNmS=0;
+const nmStyles=[
+  {label:'██',mask:'██',cls:''},
+  {label:'user',mask:'user',cls:'nm-user'},
+  {label:'🔒已加密',mask:'🔒已加密',cls:'nm-lock'},
+  {label:'user(纯文字)',mask:'user',cls:'nm-plain'},
+  {label:'高斯模糊',mask:'__NM_BLUR__',cls:'nm-blur'}
+];
+
+function initNmStyles(){
+  $('nmStyles').innerHTML=nmStyles.map((s,i)=>`<div class="fc${i===0?' active':''}" onclick="setNmS(${i},this)" style="font-size:0.66rem">${s.label}</div>`).join('');
+}
+function setNmS(i,el){
+  cNmS=i;
+  document.querySelectorAll('#nmStyles .fc').forEach(c=>c.classList.remove('active'));el.classList.add('active');
+  render();
+}
+
+function togNmOn(){
+  nmEnabled=$('nmOn').checked;
+  $('nmBody').style.opacity=nmEnabled?'1':'0.4';
+  $('nmBody').style.pointerEvents=nmEnabled?'auto':'none';
+  render();
+}
+
+function togNmAuto(){
+  nmAutoOn=$('nmAuto').checked;
+  $('nmAutoInfo').textContent=nmAutoOn?`检测到: ${esc(hdr.u||'User')}`:'';
+  render();
+}
+
+function addNm(){
+  const v=$('nmInp').value.trim();if(!v)return;
+  nmList.add(v);$('nmInp').value='';
+  renderNmChips();render();
+}
+$('nmInp').onkeydown=e=>{if(e.key==='Enter')addNm()};
+
+function removeNm(n){nmList.delete(n);renderNmChips();render()}
+
+function renderNmChips(){
+  let h='';
+  nmList.forEach(n=>{
+    h+=`<div class="tgchip st" onclick="removeNm('${esc(n).replace(/'/g,"\\'")}')"><span style="margin-right:0.2rem">×</span>${esc(n)}</div>`;
+  });
+  $('nmTags').innerHTML=h;
+}
+
+function applyNmHide(tx){
+  if(!nmEnabled)return tx;
+  if(!nmAutoOn&&nmList.size===0)return tx;
+  let r=tx;
+  const ms=nmStyles[cNmS];
+  const names=[];
+  if(nmAutoOn&&hdr.u)names.push(esc(hdr.u));
+  nmList.forEach(n=>names.push(esc(n)));
+  names.sort((a,b)=>b.length-a.length);
+  for(const n of names){
+    if(!n)continue;
+    let rep;
+    if(ms.mask==='__NM_BLUR__'){
+      rep=`<span class="${ms.cls}">$&</span>`;
+      r=r.replace(new RegExp(eR(n),'gi'),rep);
+    }else{
+      rep=ms.cls?`<span class="${ms.cls}">${ms.mask}</span>`:ms.mask;
+      r=r.replace(new RegExp(eR(n),'gi'),rep);
+    }
+  }
+  return r;
+}
+
+// ═══ Comment Hiding ═══
+let cmMode='fold';
+function setCmMode(m){
+  cmMode=m;
+  ['cmShow','cmFold','cmHide'].forEach(id=>{$(id).className='tmb'});
+  if(m==='show')$('cmShow').classList.add('as');
+  else if(m==='fold')$('cmFold').classList.add('ah');
+  else $('cmHide').classList.add('ah');
+  render();
+}
+
+// ═══ Keyword Censor ═══
+let kwEnabled=false, kwList=new Set(), cKwS=0;
+const kwStyleList=[
+  {label:'纯色打码',cls:'kw-censor'},
+  {label:'高斯模糊',cls:'kw-blur'}
+];
+
+function initKwStyles(){
+  $('kwStyles').innerHTML=kwStyleList.map((s,i)=>`<div class="fc${i===0?' active':''}" onclick="setKwS(${i},this)" style="font-size:0.66rem">${s.label}</div>`).join('');
+}
+function setKwS(i,el){
+  cKwS=i;
+  document.querySelectorAll('#kwStyles .fc').forEach(c=>c.classList.remove('active'));el.classList.add('active');
+  render();
+}
+
+function togKwOn(){
+  kwEnabled=$('kwOn').checked;
+  $('kwBody').style.opacity=kwEnabled?'1':'0.4';
+  $('kwBody').style.pointerEvents=kwEnabled?'auto':'none';
+  render();
+}
+
+function addKw(){
+  const v=$('kwInp').value.trim();if(!v)return;
+  kwList.add(v);$('kwInp').value='';
+  renderKwChips();render();
+}
+$('kwInp').onkeydown=e=>{if(e.key==='Enter')addKw()};
+
+function removeKw(n){kwList.delete(n);renderKwChips();render()}
+
+function renderKwChips(){
+  let h='';
+  kwList.forEach(n=>{
+    h+=`<div class="tgchip st" onclick="removeKw('${esc(n).replace(/'/g,"\\'")}')"><span style="margin-right:0.2rem">×</span>${esc(n)}</div>`;
+  });
+  $('kwTags').innerHTML=h;
+}
+
+function applyKwCensor(tx){
+  if(!kwEnabled||kwList.size===0)return tx;
+  let r=tx;
+  const cs=kwStyleList[cKwS].cls;
+  const words=[];
+  kwList.forEach(n=>words.push(esc(n)));
+  words.sort((a,b)=>b.length-a.length);
+  for(const w of words){
+    if(!w)continue;
+    r=r.replace(new RegExp(eR(w),'gi'),`<span class="${cs}">$&</span>`);
+  }
+  return r;
+}
+
+// ═══ Preferences Persistence ═══
+function savePref(){
+  try{
+    const p={theme:document.body.className,bf:cBF,df:cDF,mode:mode,fs:fs,foldOn:foldOn};
+    // save color index if applicable
+    const activeClr=document.querySelector('.clr-opt.active');
+    if(activeClr){
+      const ltIdx=[...document.querySelectorAll('#ltClrs .clr-opt')].indexOf(activeClr);
+      const dkIdx=[...document.querySelectorAll('#dkClrs .clr-opt')].indexOf(activeClr);
+      if(ltIdx>=0)p.lightIdx=ltIdx;
+      if(dkIdx>=0)p.darkIdx=dkIdx;
+    }
+    localStorage.setItem('tavern-pref',JSON.stringify(p));
+  }catch(e){}
+}
+function loadPref(){
+  try{
+    const s=localStorage.getItem('tavern-pref');if(!s)return;
+    const p=JSON.parse(s);
+    // Restore fonts first
+    if(typeof p.bf==='number'&&BF[p.bf]){cBF=p.bf;document.body.style.fontFamily=BF[p.bf][1];document.querySelectorAll('#bfg .fc').forEach((c,i)=>c.classList.toggle('active',i===p.bf))}
+    if(typeof p.df==='number'&&DF[p.df]){cDF=p.df;const f=DF[p.df][1];$('utitle').style.fontFamily=f;document.querySelectorAll('#dfg .fc').forEach((c,i)=>c.classList.toggle('active',i===p.df))}
+    // Restore theme
+    if(p.theme){
+      if(p.theme==='theme-light'&&typeof p.lightIdx==='number'){
+        const el=document.querySelectorAll('#ltClrs .clr-opt')[p.lightIdx];
+        if(el)setLightTh(p.lightIdx,el);
+      }else if(p.theme==='theme-dark'&&typeof p.darkIdx==='number'){
+        const el=document.querySelectorAll('#dkClrs .clr-opt')[p.darkIdx];
+        if(el)setDarkTh(p.darkIdx,el);
+      }else{
+        const t=p.theme.replace('theme-','');
+        clearInlineThProps();document.body.className=p.theme;
+        clearThActive();
+        document.querySelectorAll('.thc').forEach(c=>{if(c.onclick&&c.onclick.toString().includes("'"+t+"'"))c.classList.add('active')});
+        // match thc by checking span text or onclick
+        document.querySelectorAll('.thc').forEach(c=>{
+          const fn=c.getAttribute('onclick')||'';
+          if(fn.includes("'"+t+"'"))c.classList.add('active');
+        });
+      }
+      document.body.style.fontFamily=BF[cBF][1];
+      const df=DF[cDF][1];$('utitle').style.fontFamily=df;
+    }
+    // Restore mode
+    if(p.mode&&['novel','chat','script'].includes(p.mode)){mode=p.mode;document.querySelectorAll('.fmt-opt').forEach(b=>b.classList.toggle('active',b.dataset.mode===p.mode))}
+    // Restore font size
+    if(p.fs&&['s','m','l'].includes(p.fs)){fs=p.fs;document.querySelectorAll('[data-fs]').forEach(b=>b.classList.toggle('active',b.dataset.fs===p.fs))}
+    // Restore fold
+    if(p.foldOn===true){foldOn=true;$('foldSw').classList.add('on')}
+  }catch(e){}
+}
+
+// ═══ Last Import ═══
+function saveLastImport(name){
+  try{
+    const now=new Date();
+    const ts=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0')+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+    localStorage.setItem('tavern-last',JSON.stringify({name,ts}));
+  }catch(e){}
+}
+function showLastImport(){
+  try{
+    const s=localStorage.getItem('tavern-last');if(!s)return;
+    const d=JSON.parse(s);
+    $('lastImport').textContent='上次导入：'+d.name+' · '+d.ts;
+    $('lastImport').style.display='block';
+  }catch(e){}
+}
+
+// ═══ Preset Tags (persistent across all chats) ═══
+let presetTags=new Set(), presetOn=false;
+
+function loadPreset(){
+  try{
+    const s=localStorage.getItem('tavern-preset');if(!s)return;
+    const p=JSON.parse(s);
+    if(Array.isArray(p.tags))p.tags.forEach(t=>presetTags.add(t));
+    if(p.on===true){presetOn=true;$('ptOn').checked=true;$('ptBody').style.opacity='1';$('ptBody').style.pointerEvents='auto'}
+  }catch(e){}
+  renderPresetChips();
+}
+function savePreset(){
+  try{localStorage.setItem('tavern-preset',JSON.stringify({tags:[...presetTags],on:presetOn}))}catch(e){}
+}
+function togPresetOn(){
+  presetOn=$('ptOn').checked;
+  $('ptBody').style.opacity=presetOn?'1':'0.4';
+  $('ptBody').style.pointerEvents=presetOn?'auto':'none';
+  applyPresetTags();savePreset();renderChips();render();
+}
+function applyPresetTags(){
+  if(!presetOn||presetTags.size===0)return;
+  // Auto-add preset tags into hTags for hide mode
+  if(tMode==='hide'){presetTags.forEach(t=>{hTags.add(t.toLowerCase())})}
+}
+function addPresetTag(){
+  const v=$('ptInp').value.trim().toLowerCase();if(!v)return;
+  presetTags.add(v);$('ptInp').value='';
+  renderPresetChips();renderPresetPickList();savePreset();
+  if(presetOn){applyPresetTags();renderChips();render()}
+}
+$('ptInp').onkeydown=e=>{if(e.key==='Enter')addPresetTag()};
+function removePresetTag(n){
+  presetTags.delete(n);
+  hTags.delete(n);
+  renderPresetChips();renderPresetPickList();savePreset();
+  if(presetOn){renderChips();render()}
+}
+function renderPresetChips(){
+  let h='';
+  presetTags.forEach(n=>{
+    h+=`<div class="tgchip ht" onclick="removePresetTag('${esc(n).replace(/'/g,"\\'")}')"><span style="margin-right:0.2rem">×</span>${esc(n)}</div>`;
+  });
+  $('ptTags').innerHTML=h;
+}
+function renderPresetPickList(){
+  const el=$('ptPickList');if(!el)return;
+  if(!Object.keys(dTags).length){el.innerHTML='<span style="font-size:0.62rem;color:var(--text-dim);opacity:0.6">导入聊天记录后显示可选标签</span>';return}
+  let h='';
+  Object.entries(dTags).sort((a,b)=>b[1]-a[1]).forEach(([tg,ct])=>{
+    const picked=presetTags.has(tg);
+    h+=`<div class="preset-pick-item${picked?' picked':''}" onclick="togPresetPick('${tg.replace(/'/g,"\\'")}')">${esc(tg)}<span style="font-size:0.5rem;opacity:0.5">${ct}</span></div>`;
+  });
+  el.innerHTML=h;
+}
+function togPresetPick(tg){
+  if(presetTags.has(tg)){presetTags.delete(tg);hTags.delete(tg)}
+  else presetTags.add(tg);
+  renderPresetChips();renderPresetPickList();savePreset();
+  if(presetOn){applyPresetTags();renderChips();render()}
+}
+
+// ═══ Reading Position ═══
+let lastVisibleFloor=1;
+let readPosTimer=null;
+
+function tryRestoreReadPos(){
+  try{
+    const s=localStorage.getItem('tavern-readpos');if(!s)return;
+    const d=JSON.parse(s);
+    const chatKey=hdr.c+'|'+hdr.u+'|'+msgs.length;
+    if(chatKey===d.key&&d.floor>1){
+      setTimeout(()=>{
+        const el=document.getElementById('floor-'+d.floor);
+        if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.transition='box-shadow 0.3s';el.style.boxShadow='0 0 0 2px var(--accent)';setTimeout(()=>{el.style.boxShadow=''},2000)}
+      },300);
+    }
+  }catch(e){}
+}
+
+function trackReadPos(){
+  if(!msgs.length)return;
+  // Debounce
+  if(readPosTimer)clearTimeout(readPosTimer);
+  readPosTimer=setTimeout(()=>{
+    const mbs=document.querySelectorAll('.mb[data-floor]');
+    let best=1;
+    const viewTop=window.scrollY+window.innerHeight*0.3;
+    mbs.forEach(el=>{
+      if(el.offsetTop<=viewTop){
+        const f=parseInt(el.dataset.floor);
+        if(f>best)best=f;
+      }
+    });
+    lastVisibleFloor=best;
+  },300);
+}
+
+function saveReadPos(){
+  if(!msgs.length||!hdr.c)return;
+  try{
+    const chatKey=hdr.c+'|'+hdr.u+'|'+msgs.length;
+    const now=new Date();
+    const ts=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0')+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+    localStorage.setItem('tavern-readpos',JSON.stringify({key:chatKey,char:hdr.c,floor:lastVisibleFloor,total:msgs.length,ts:ts}));
+  }catch(e){}
+}
+
+function showLastRead(){
+  try{
+    const s=localStorage.getItem('tavern-readpos');if(!s)return;
+    const d=JSON.parse(s);
+    $('lastRead').innerHTML=`<span class="lr-icon">📖</span>上次阅读到「${esc(d.char)}」第 ${d.floor}/${d.total} 楼 · ${d.ts}`;
+    $('lastRead').style.display='block';
+    // Store for jump
+    $('lastRead').dataset.floor=d.floor;
+    $('lastRead').dataset.key=d.key;
+  }catch(e){}
+}
+
+function jumpLastRead(){
+  try{
+    const s=localStorage.getItem('tavern-readpos');if(!s)return;
+    const d=JSON.parse(s);
+    // If chat is already loaded and matches, jump directly
+    if(msgs.length&&hdr.c){
+      const chatKey=hdr.c+'|'+hdr.u+'|'+msgs.length;
+      if(chatKey===d.key){
+        const el=document.getElementById('floor-'+d.floor);
+        if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.transition='box-shadow 0.3s';el.style.boxShadow='0 0 0 2px var(--accent)';setTimeout(()=>{el.style.boxShadow=''},2000)}
+        return;
+      }
+    }
+    // Otherwise just hint
+    alert('请先导入对应的聊天记录，导入后可在搜索面板跳转到第 '+d.floor+' 楼');
+  }catch(e){}
+}
+
+let exTitleOn=false,exMode='after',exUserMode='sep',exChNum='cn';
+function togExTitle(){
+  exTitleOn=$('exTitleOn').checked;
+  $('exTitleBody').style.opacity=exTitleOn?'1':'0.4';
+  $('exTitleBody').style.pointerEvents=exTitleOn?'auto':'none';
+  if(!exTitleOn)$('exTocPreview').innerHTML='';
+}
+function setExMode(m){
+  exMode=m;
+  $('exModeAfter').className='tmb'+(m==='after'?' ah':'');
+  $('exModeWrap').className='tmb'+(m==='wrap'?' ah':'');
+}
+function setUserMode(m){
+  exUserMode=m;
+  ['sep','merge_prev','merge_next','skip'].forEach(k=>{
+    $('exU_'+k).className='tmb'+(k===m?' ah':'');
+  });
+}
+function setChNum(m){
+  exChNum=m;
+  $('exNumCn').className='tmb'+(m==='cn'?' ah':'');
+  $('exNumAr').className='tmb'+(m==='ar'?' ah':'');
+}
+function fmtChNum(n){return exChNum==='cn'?toCnNum(n):String(n)}
+function mergeEntries(entries,dir){
+  const merged=[];
+  const used=new Set();
+  for(let i=0;i<entries.length;i++){
+    if(entries[i].rl==='user'){
+      let target=-1;
+      if(dir==='prev'){
+        for(let j=i-1;j>=0;j--){if(entries[j].rl==='char'){target=j;break}}
+      }else{
+        for(let j=i+1;j<entries.length;j++){if(entries[j].rl==='char'){target=j;break}}
+      }
+      if(target>=0){
+        if(!entries[target]._merged)entries[target]._merged=[];
+        entries[target]._merged.push({tx:entries[i].tx,pos:dir==='prev'?'after':'before'});
+        used.add(i);
+      }
+    }
+  }
+  for(let i=0;i<entries.length;i++){
+    if(used.has(i))continue;
+    const e=entries[i];
+    let tx=e.tx;
+    if(e._merged){
+      const before=e._merged.filter(m=>m.pos==='before').map(m=>m.tx);
+      const after=e._merged.filter(m=>m.pos==='after').map(m=>m.tx);
+      tx=[...before,tx,...after].join('\n\n');
+      delete e._merged;
+    }
+    merged.push({floor:e.floor,nm:e.nm,tx,rl:e.rl,rawTx:e.rawTx});
+  }
+  return merged;
+}
+function applyUserMode(entries){
+  if(exUserMode==='sep')return entries;
+  if(exUserMode==='skip')return entries.filter(e=>e.rl==='char');
+  if(exUserMode==='merge_prev')return mergeEntries(entries,'prev');
+  if(exUserMode==='merge_next')return mergeEntries(entries,'next');
+  return entries;
+}
+function toCnNum(n){
+  const d='零一二三四五六七八九';
+  const u=['','十','百','千'];
+  if(n===0)return d[0];
+  if(n<=10)return n===10?'十':(d[n]);
+  if(n<20)return '十'+d[n-10];
+  let s='';let r=n;
+  [1000,100,10,1].forEach((v,i)=>{
+    const q=Math.floor(r/v);
+    if(q>0){s+=d[q]+u[3-i];r%=v}
+    else if(s&&r>0&&v>1)s+=d[0];
+  });
+  return s.replace(/零+$/,'');
+}
+function extractTitle(tx,tag,mode){
+  if(!tag)return null;
+  try{
+    if(mode==='after'){
+      // Support * wildcard: convert to regex
+      // e.g. "第*章" matches "第一章", "第二章", etc.
+      if(tag.includes('*')){
+        const parts=tag.split('*').map(p=>eR(p));
+        const reStr=parts.join('[\\s\\S]*?');
+        const re=new RegExp(reStr,'i');
+        const mt=tx.match(re);
+        if(!mt)return null;
+        const after=tx.slice(mt.index+mt[0].length);
+        const lines=after.split('\n');
+        for(const ln of lines){
+          const t=ln.trim();
+          if(t)return t.slice(0,60);
+        }
+        return null;
+      }
+      // Literal match
+      const eidx=tx.indexOf(tag);
+      if(eidx<0)return null;
+      const after=tx.slice(eidx+tag.length);
+      const lines=after.split('\n');
+      for(const ln of lines){
+        const t=ln.trim();
+        if(t)return t.slice(0,60);
+      }
+      return null;
+    }else{
+      // Wrap mode: find <tag>...</tag>, strip angle brackets if user included them
+      const cleanTag=tag.replace(/^<|>$/g,'');
+      const re=new RegExp('<'+eR(cleanTag)+'[^>]*>([\\s\\S]*?)</'+eR(cleanTag)+'>','i');
+      const mt=tx.match(re);
+      if(!mt)return null;
+      const t=mt[1].replace(/<[^>]*>/g,'').trim();
+      return t?t.slice(0,60):null;
+    }
+  }catch(e){return null}
+}
+function buildEntries(){
+  const entries=[];
+  msgs.forEach((m,i)=>{
+    if(m.rl==='sys')return;
+    const floor=i+1;
+    const nm=m.nm||'???';
+    const rawTx=m.sw.length?m.sw[m.si]||m.tx:m.tx;
+    let tx=rawTx;
+    tx=applyTF(tx,m.rl);
+    tx=applyChRules(tx,floor);
+    tx=applyTagHide(tx);
+    tx=applySingleTagHide(tx);
+    tx=tx.replace(/\[[\w\u4e00-\u9fff.:_\-`]+\s*已隐藏\]/g,'');
+    if(cmMode!=='show'){tx=tx.replace(/<!--[\s\S]*?-->/g,'');tx=tx.replace(/<!--[\s\S]*$/g,'');tx=tx.replace(/^[\s\S]*?-->/g,'');}
+    tx=tx.replace(/\n{3,}/g,'\n\n').trim();
+    if(!tx)return;
+    entries.push({floor,nm,tx,rl:m.rl,rawTx});
+  });
+  return entries;
+}
+function getChapterTitle(e,idx,tag){
+  const showUserNm=$('exUserNm').checked;
+  const showCharNm=$('exCharNm').checked;
+  if(e.rl==='user')return showUserNm?e.nm:'';
+  // Char: try title detection first
+  if(exTitleOn&&tag){
+    const t=extractTitle(e.rawTx||e.tx,tag,exMode);
+    return t||e.nm;
+  }
+  // No title detection → respect charNm toggle
+  return showCharNm?e.nm:'';
+}
+function previewToc(){
+  if(!msgs.length){$('exTocPreview').innerHTML='<span style="color:var(--danger)">请先导入聊天记录</span>';return}
+  const tag=$('exTag').value.trim();
+  if(!tag){$('exTocPreview').innerHTML='<span style="color:var(--danger)">请输入检索标签</span>';return}
+  const showUserNm=$('exUserNm').checked,showCharNm=$('exCharNm').checked;
+  let entries=applyUserMode(buildEntries());
+  let found=0,html='';
+  entries.forEach((e,idx)=>{
+    const ch='第'+fmtChNum(idx+1)+'章';
+    if(e.rl==='user'){
+      const nm=showUserNm?(' '+e.nm):'';
+      html+=`<div style="color:var(--user-color)">${ch}${esc(nm)}</div>`;
+    }else{
+      const t=extractTitle(e.rawTx||e.tx,tag,exMode);
+      if(t){
+        found++;
+        html+=`<div style="color:var(--accent)">${ch} ${esc(t)}</div>`;
+      }else{
+        const nm=showCharNm?(' '+e.nm):'';
+        html+=`<div style="color:var(--text-dim)">${ch}${esc(nm)} ⚠️</div>`;
+      }
+    }
+  });
+  const charCount=entries.filter(e=>e.rl==='char').length;
+  html=`<div style="margin-bottom:0.3rem;color:var(--text);font-size:0.64rem">共 ${entries.length} 章（Char ${charCount} 章中检索到 ${found} 个标题）</div>`+html;
+  $('exTocPreview').innerHTML=html;
+}
+
+function exportTxt(){
+  if(!msgs.length){alert('请先导入聊天记录');return}
+  const customName=$('exName').value.trim();
+  const tag=$('exTag').value.trim();
+  const lines=[];
+  const title=hdr.c?(hdr.u+'×'+hdr.c):'聊天记录';
+  lines.push(customName||title);
+  lines.push('═'.repeat(40));
+  lines.push('');
+  let entries=applyUserMode(buildEntries());
+  entries.forEach((e,idx)=>{
+    const chTitle=getChapterTitle(e,idx,tag);
+    const cn=fmtChNum(idx+1);
+    lines.push('');
+    lines.push('第'+cn+'章'+(chTitle?' '+chTitle:''));
+    lines.push('');
+    lines.push(e.tx);
+  });
+  lines.push('═'.repeat(40));
+  lines.push('共 '+entries.length+' 楼 · 由酒馆书斋导出');
+  const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download=(customName||hdr.c||'chat')+'.txt';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+
+// ═══ Tag Hide (hide tag markers only, keep content) ═══
+let tagHideSet=new Set();
+function addTagHide(){
+  const v=$('tghInp').value.trim().toLowerCase();if(!v)return;
+  tagHideSet.add(v);$('tghInp').value='';
+  renderTagHideChips();render();
+}
+$('tghInp').onkeydown=e=>{if(e.key==='Enter')addTagHide()};
+function togTagHide(tg){
+  if(tagHideSet.has(tg))tagHideSet.delete(tg);else tagHideSet.add(tg);
+  renderTagHideChips();render();
+}
+function clrTagHide(){tagHideSet.clear();renderTagHideChips();render()}
+function renderTagHideChips(){
+  let h='';
+  // Show all detected tags as clickable chips
+  Object.entries(dTags).sort((a,b)=>b[1]-a[1]).forEach(([tg,ct])=>{
+    const active=tagHideSet.has(tg);
+    h+=`<div class="tghide-chip${active?' active':''}" onclick="togTagHide('${tg.replace(/'/g,"\\'")}')">${esc(tg)}<span class="tcc">${ct}</span></div>`;
+  });
+  // Also show manually added tags not in dTags
+  tagHideSet.forEach(tg=>{
+    if(!(tg in dTags)){
+      h+=`<div class="tghide-chip active" onclick="togTagHide('${tg.replace(/'/g,"\\'")}')">${esc(tg)}<span class="tcc">0</span></div>`;
+    }
+  });
+  $('tghChips').innerHTML=h;
+  $('tghStatus').textContent=tagHideSet.size?`隐藏 ${tagHideSet.size} 个标签的标记`:'';
+}
+function applyTagHide(tx){
+  if(!tagHideSet.size)return tx;
+  let r=tx;
+  for(const tg of tagHideSet){
+    // Remove opening tags: <tagname ...>
+    r=r.replace(new RegExp('<'+eR(tg)+'[^>]*>','gi'),'');
+    // Remove closing tags: </tagname>
+    r=r.replace(new RegExp('</'+eR(tg)+'\\s*>','gi'),'');
+  }
+  return r;
+}
+
+// ═══ Single Tag Hide (standalone tags without content, replace with space) ═══
+let singleTagHideSet=new Set();
+function addSingleTagHide(){
+  const v=$('stghInp').value.trim().toLowerCase();if(!v)return;
+  singleTagHideSet.add(v);$('stghInp').value='';
+  renderSingleTagHideChips();render();
+}
+$('stghInp').onkeydown=e=>{if(e.key==='Enter')addSingleTagHide()};
+function togSingleTagHide(tg){
+  if(singleTagHideSet.has(tg))singleTagHideSet.delete(tg);else singleTagHideSet.add(tg);
+  renderSingleTagHideChips();render();
+}
+function clrSingleTagHide(){singleTagHideSet.clear();renderSingleTagHideChips();render()}
+function renderSingleTagHideChips(){
+  let h='';
+  Object.entries(dTags).sort((a,b)=>b[1]-a[1]).forEach(([tg,ct])=>{
+    const active=singleTagHideSet.has(tg);
+    h+=`<div class="tghide-chip${active?' active':''}" onclick="togSingleTagHide('${tg.replace(/'/g,"\\'")}')">${esc(tg)}<span class="tcc">${ct}</span></div>`;
+  });
+  singleTagHideSet.forEach(tg=>{
+    if(!(tg in dTags)){
+      h+=`<div class="tghide-chip active" onclick="togSingleTagHide('${tg.replace(/'/g,"\\'")}')">${esc(tg)}<span class="tcc">0</span></div>`;
+    }
+  });
+  $('stghChips').innerHTML=h;
+  $('stghStatus').textContent=singleTagHideSet.size?`隐藏 ${singleTagHideSet.size} 个单标签`:'';
+}
+function applySingleTagHide(tx){
+  if(!singleTagHideSet.size)return tx;
+  let r=tx;
+  for(const tg of singleTagHideSet){
+    // Match standalone tags: <tagname> or <tagname ...> that are NOT followed by content+</tagname>
+    // i.e. tags without a matching closing tag nearby — replace with a space
+    r=r.replace(new RegExp('<'+eR(tg)+'[^>]*/\\s*>','gi'),' ');
+    // Also match <tagname> or <tagname ...> as standalone (not part of a pair in this context)
+    r=r.replace(new RegExp('<'+eR(tg)+'[^>]*>(?![\\s\\S]*?</'+eR(tg)+')','gi'),' ');
+    // Also match orphan closing tags
+    r=r.replace(new RegExp('</'+eR(tg)+'\\s*>','gi'),' ');
+  }
+  return r;
+}
+
+window.addEventListener('beforeunload',()=>{saveReadPos()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')saveReadPos()});
+initFC();initThClrs();initNmStyles();initKwStyles();loadPref();loadPreset();showLastImport();showLastRead();
+</script>
+</body>
+</html>
